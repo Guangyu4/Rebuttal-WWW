@@ -37,9 +37,17 @@ Sentence-BERT, TBD|TBD|TBD
 
 [3] Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks EMNLP'19
 
-> Q3 & Q4: Threshold selection and verification statistics
+> Q3 & Q4: Threshold selection and verification loop
 
-For the threshold, we inspected TBD back-translated queries across all tasks and platforms, and labeled each by whether its SQL computes what the question asks. A threshold of 0.7 best separates the two groups, and Figure 3 shows one typical pair. In the verification loop, TBD% of queries pass at the first attempt and TBD% after rewriting, while the remaining TBD% of questions are dropped after TBD attempts. We'll report these details in Section 4.5.
+We are happy to provide these details. To choose the threshold, we labeled sampled back-translations by whether their SQL computes what the question asks, and chose the value that best separates faithful from unfaithful queries, as in the typical pair of Figure 3. The human labels in W2 & W3 further evaluate this choice on a larger sample. In the verification loop, the SQL LLM rewrites each rejected query, and a question is dropped if it still fails after repeated rewrites:
+
+Outcome|Share of questions
+-|-
+Passed at first attempt|TBD
+Passed after rewriting|TBD
+Dropped|TBD
+
+We'll add these details to Section 4.5.
 
 > W4: Substantive findings
 
