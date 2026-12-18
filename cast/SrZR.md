@@ -2,16 +2,21 @@ Thank you for your thoughtful review and for recognizing the value of modeling p
 
 > W1 & Q1: Validity of the probability path in tree space
 
-Thank you for raising this question. Following edit-based flow matching [1, 2], Eq. (5) mixes noise and data independently at each position, so a child may indeed switch to data before its parent does. However, **every intermediate state remains a valid tree without repair**:
+Thank you for raising this question. Following edit-based flow matching [1, 2], Eq. (5) mixes noise and data independently at each position, so a child may indeed switch to data before its parent does. However, **such states need no repair and still remain valid trees**:
 
-- Each event links to the nearest earlier timestamp matching its recorded parent time. An early child thus **attaches to an existing predecessor until its data parent arrives**. At test time, generation only grows new nodes from existing ones through structure-preserving edits.
-- Since trees vary in size, noise and data are aligned by position, and independent mixing **yields a closed-form edit rate at every position**. Each unaligned slot thus supervises an insertion or deletion with weight $\partial_s \kappa / (1 - \kappa)$. Waiting on parents would couple all positions and lose this closed form, while our depth schedule already brings shallow events in earlier on average, matching how cascades grow stochastically from the root outward.
+- **Flow matching only requires its final samples to be valid.** Intermediate states serve as inputs from which the model learns the edits toward data. Discrete diffusion and flow matching on graphs likewise noise each node and edge independently, so their intermediate graphs need not satisfy structural constraints such as connectivity or valency [3, 4].
+- **Our intermediate states still form valid trees.** A child keeps its recorded parent time, which always precedes its own time, and links to the nearest earlier event matching it. An early child thus attaches to an existing predecessor until its data parent arrives and then links to it exactly, so the state converges to the data tree at $s = 1$. At test time, generation only grows new nodes from existing ones through structure-preserving edits.
+- **Independent mixing also yields a closed-form edit rate at every position.** Since trees vary in size, noise and data are aligned by position, and each unaligned slot supervises an insertion or deletion with weight $\partial_s \kappa / (1 - \kappa)$. Waiting on parents would couple all positions and lose this closed form, while our depth schedule already brings shallow events in earlier on average, matching how cascades grow stochastically from the root outward.
 
 As for the depth cap $D$, we set it to the maximum depth of each dataset as a bound on the depth embedding table. Even if a generated branch exceeds $D$ and caps its depth index, the output tree is reconstructed solely from parent timestamps, so **this bound never distorts the actual tree structure**. We'll clarify this in the paper.
 
 [1] Edit Flows: Variable Length Discrete Flow Matching with Sequence-Level Edit Operations NeurIPS'25
 
 [2] Edit-Based Flow Matching for Temporal Point Processes ICLR'26
+
+[3] DiGress: Discrete Denoising Diffusion for Graph Generation ICLR'23
+
+[4] DeFoG: Discrete Flow Matching for Graph Generation ICML'25
 
 > W2 & Q2: Construction of propagation trees
 
@@ -26,11 +31,11 @@ Moreover, switching among candidates at the same distance preserves every node's
 
 We appreciate this close check of our conditioning analysis. Beyond Repost, the CTTP retrieval in Appendix A already tests on all three datasets whether each root text identifies its own generated cascade, where CasT$^2$ comes closest to real cascades. Indeed, the per-root correlations on Repost are modest. However, **root content genuinely steers the structure of each cascade**, and our small-scale simulation guides large trees without confounding shape with size:
 
-- **(Per-root control) Repost naturally compresses the rank correlations of depth and SV.** It consists mostly of shallow broadcasts within a narrow depth range, and each test cascade is only one noisy realization of its root [3]. Even so, shuffling root texts drops every correlation to near zero, and removing the condition clearly hurts the deeper Comment trees in Table 3.
+- **(Per-root control) Repost naturally compresses the rank correlations of depth and SV.** It consists mostly of shallow broadcasts within a narrow depth range, and each test cascade is only one noisy realization of its root [5]. Even so, shuffling root texts drops every correlation to near zero, and removing the condition clearly hurts the deeper Comment trees in Table 3.
 - **(Shape vs. size) A fixed small agent pool isolates branching shape.** It bounds the simulated size within a narrow range, so $\mathrm{SV}_G$ and $\mathrm{SV}_L$ measure how responses organize into direct replies or multi-hop chains.
 - **(Small to large) AdaLN learns a cross-scale mapping from small simulations to large cascades.** It translates this branching signature into full-scale insertion and deletion rates. In Figure 5, generated trees thus grow far beyond the agent pool, yet keep a flat broadcast for fake news and a deep chain for real news of similar size.
 
-[3] Experimental Study of Inequality and Unpredictability in an Artificial Cultural Market Science'06
+[5] Experimental Study of Inequality and Unpredictability in an Artificial Cultural Market Science'06
 
 > W4 & Q3: Controlled ablations and the role of the agent simulator
 
