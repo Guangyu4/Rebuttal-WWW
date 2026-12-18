@@ -1,9 +1,57 @@
-> W1. Using cosine similarity to compare the original queries and the translated queries doesn't seem reliable enough to me!
+Thank you for recognizing the contribution of a new benchmark and for the constructive suggestions. Below we address your concerns one by one.
 
-> W2. I regret that the benchmark evaluation focused on simple LLMs, studying only their reasoning capabilities on descriptions of interaction graphs directly provided in context. I don't think this approach is viable in practice: the real graph will quickly exceed the model's context window, and, as the authors point out, performance and reasoning quality decrease with the graph size and the number of elements to consider. An agent-based graph exploration approach seems far more interesting, allowing the tested agents to perform targeted SQL queries themselves, or even use the outputs of other, lighter graph analysis algorithms, thus combining the reasoning capabilities and intuition of language models with the precision and conciseness of tool outputs.
+> W1: Reliability of the back-translation check
 
-> W3. Although, as highlighted in the strengths section, the proposal of a new benchmark is always a significant contribution to research, I question the actual usefulness of this one, which focuses on a very niche problem and is not truly applicable in real-world situations. While any benchmark can provide insights into the reasoning capabilities of language models, the measurement of graph mechanics comprehension, specifically focusing on the intersection between "who" and "how" as presented in this article, seems so specific that I don't know if it can truly be used to assess the general reasoning capabilities of models.
+Thank you for raising this question. Indeed, cosine similarity alone cannot prove that a query computes what the question asks. However, **similarity only filters the queries, while the answer itself always comes from executing SQL**. Back-translation exposes a query that asks something else, since the translation LLM sees only the SQL and explains it in natural language [1], and Figure 3 shows such a case. To measure how reliable this filter is, we randomly sample 100 retained questions, and two annotators verify each answer key against a reference query written by hand:
 
-> W4. The perturbation system introduced to measure the quality of the notation system is not sufficiently detailed. The precise manner in which these perturbations were applied and their exact nature are not provided.
+100 random questions|Answer key correct|Transcription correct
+-|-|-
+Share|TBD|TBD
 
-> W5. Reading the article is rather laborious due to the multiplicity of different roles of LLMs and the lack of clarity regarding the final objective and the precise methodology that will be presented at the beginning of the article. It took me some time to understand, for example, that this wasn't a "text-to-SQL" benchmark and that the evaluated LLMs responded in free text. Generally speaking, the distinction between the response generation process and the evaluation process isn't explained early enough or clearly enough: the pipeline construction process (Question/SQL/Translation) is described at the beginning, while the role of the "Reader LLM" only appears much later, in the section on evaluating the tested models. This can be confusing given the number of different LLM roles used (Question LLM -> SQL LLM -> Translation LLM for benchmark construction, and tested LLM -> Reader LLM for evaluation, if I understand correctly: 5 different roles!). Why not give them names to make them easier to read instead of using "LLM" for everything?
+[TBD: one sentence interpreting the table.] We'll add this verification to the paper.
+
+[1] Explaining Structured Queries in Natural Language ICDE'10
+
+> W2: In-context reasoning and agent-based exploration
+
+We appreciate this forward-looking suggestion. Indeed, real social graphs can exceed the context window, and agents with SQL or graph tools would read them more precisely. However, **WhoAct evaluates what tools cannot replace**:
+
+- **(Future outcomes) No tool returns what has not happened yet.** Over half of our tasks ask about interactions after the cutoff. Tools can retrieve the past, yet forecasting how users will act still requires reasoning over their identities and behavior.
+- **(Reasoning about users) LLM-based social simulation and diffusion prediction rely on exactly this ability.** Agents read other users and their posts in context before deciding how to act [2], and diffusion models built on LLMs reason over user semantics directly [3]. Even with tools, graph agents remain weakest on open-ended questions [4].
+
+Our cascades are also far smaller than whole platforms, and the largest instance contains 5,411 users, which fits the context windows of all evaluated models. Our relational database and verified queries directly support tool-using agents, and combining tools with in-context reasoning is **a new direction that WhoAct opens to the community**.
+
+[2] Generative Agents: Interactive Simulacra of Human Behavior UIST'23
+
+[3] LLM-Driven Semantic ID for Information Diffusion Prediction WWW'26
+
+[4] GABench: A Comprehensive Benchmark for Evaluating LLM Agents on Graph Analysis Tasks arXiv'26
+
+> W3: Usefulness of the benchmark
+
+Thank you for this candid question. Indeed, WhoAct does not aim to measure general reasoning. However, its focus reflects **a central question of Web research**, namely who users identify with and how they act. As Table 1 shows, research on group identity and on information cascades increasingly draws on each other, and LLMs now drive both lines:
+
+- **(Real applications) Many Web applications depend on reasoning about users in cascades.** LLM-based diffusion prediction [3] and social simulation [5] require exactly this ability, and WhoAct is the first benchmark to evaluate it on real cascades.
+- **(Unique insight) WhoAct reveals what general benchmarks cannot.** Newer or larger models do not consistently perform better, and more reasoning effort does not reduce errors on social graphs. The identity test further shows how much LLMs draw on group identity.
+
+[5] OASIS: Open Agent Social Interaction Simulations with One Million Agents arXiv'24
+
+> W4: Details of the perturbations
+
+We apologize for omitting these details. We randomly sample 300 questions and perturb the answers of GPT-6.1 Sol in four ways, each at strengths of 5%, 10%, 15%, 25% and 50%:
+
+- **Drop entities** removes the given share of entities from the answer.
+- **Shuffle order** randomly swaps the given share of positions in a ranking.
+- **Shift counts** changes every count by the given share of its value.
+- **Fake IDs** replaces the given share of entity IDs with IDs absent from the input.
+
+Only the answer fields change, while the explanation stays the same. We'll add these details to Section 4.4.
+
+> W5: Clarity of LLM roles
+
+Thank you for this helpful suggestion. Indeed, WhoAct is not a text-to-SQL benchmark, since the evaluated LLMs answer in free text, and SQL is used only to compute the ground truth. The five roles fall into two stages:
+
+- **(Construction) Three LLMs build the benchmark offline.** The question LLM writes each question, the SQL LLM computes its answer, and the translation LLM checks the query.
+- **(Evaluation) Two LLMs take part in testing.** The evaluated LLM answers each question in free text, and the reader LLM transcribes the answer into fields for exact scoring.
+
+We'll name the five roles in Figure 1, separate the two stages in the Introduction, and move the reader LLM to Section 3.
