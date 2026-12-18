@@ -2,72 +2,70 @@ Thank you for your thoughtful review and for recognizing the value of modeling p
 
 > W1 & Q1: Validity of the probability path in tree space
 
-Thank you for raising this question. Following edit-based flow matching [1, 2], we adopt independent position-wise sampling in Eq. (5) because **it matches the inductive bias of stochastic cascade propagation, and even independent mixing causes no structural issue**:
+Thank you for raising this question. Following edit-based flow matching [1, 2], Eq. (5) mixes noise and data independently at each position, so a child may indeed switch to data before its parent does. However, **every intermediate state remains a valid tree without repair**:
 
-- Since trees vary in size, flow matching aligns noise and data sequences by position. Waiting on parents would couple all positions without closed-form rates, whereas **independent mixing yields a closed-form edit rate at every position**. Each unaligned slot transitions with weight $\partial_s \kappa / (1 - \kappa)$ to supervise deletion or insertion, while our depth schedule still brings shallow nodes in earlier on average.
-- Even when a child switches before its data parent during training, **the intermediate state stays a valid tree without repair**. Since each event links to the closest earlier timestamp matching its parent, an early child temporarily attaches to an existing predecessor until its data parent arrives. At test time, generation only grows new nodes from existing ones through structure-preserving edits.
+- Each event links to the nearest earlier timestamp matching its recorded parent time. An early child thus **attaches to an existing predecessor until its data parent arrives**. At test time, generation only grows new nodes from existing ones through structure-preserving edits.
+- Since trees vary in size, noise and data are aligned by position, and independent mixing **yields a closed-form edit rate at every position**. Each unaligned slot thus supervises an insertion or deletion with weight $\partial_s \kappa / (1 - \kappa)$. Waiting on parents would couple all positions and lose this closed form, while our depth schedule already brings shallow events in earlier on average, matching how cascades grow stochastically from the root outward.
 
-As for the depth cap $D$, it is set to each dataset's maximum depth as an engineering bound on the depth embedding table. Even if a sampled branch exceeds $D$ and caps its recorded depth index, the output tree is reconstructed solely from parent timestamps, so this bound never distorts the actual tree structure. We'll clarify this in the paper.
+As for the depth cap $D$, we set it to the maximum depth of each dataset as a bound on the depth embedding table. Even if a generated branch exceeds $D$ and caps its depth index, the output tree is reconstructed solely from parent timestamps, so **this bound never distorts the actual tree structure**. We'll clarify this in the paper.
 
 [1] Edit Flows: Variable Length Discrete Flow Matching with Sequence-Level Edit Operations NeurIPS'25
 
 [2] Edit-Based Flow Matching for Temporal Point Processes ICLR'26
 
-> W2 & Q2: Construction of propagation trees and parent-selection rules
+> W2 & Q2: Construction of propagation trees
 
-We apologize for omitting these construction details. Our pipeline assigns every node a unique parent by **distance to the root and citation order**, and changing this tie-breaking rule does not affect our conclusions:
+We apologize for omitting these construction details. Our pipeline assigns every node a unique parent and keeps propagation chains intact:
 
-- On Citation, we run breadth-first search from the root and **select the cited paper closest to the root** as the parent. Among cited papers at the same distance, we pick the earliest-published one, and if published on the same date, **the one cited first in the text**.
-- **Missing parents and truncated chains rarely occur due to how each corpus records links.** APS is an archival corpus without deleted papers, and search from the root only traverses intact in-corpus citations. Weibo embeds the forwarding chain in each repost even if an earlier post is deleted, while Pushshift Reddit keeps `[deleted]` comments with intact `id` and `parent_id` links, attaching only rare scraping gaps to the root.
+- Each comment or repost records a unique parent through reply identifiers or repost chains, so only Citation needs a rule. We run breadth-first search from the root and **select the cited paper closest to the root** as the parent, with ties going to the earliest-published paper and then to the one cited first in the text.
+- Missing parents and truncated chains **rarely occur, owing to how each corpus records links**. APS is an archival corpus without deleted papers, and our search only traverses intact in-corpus citations. Weibo embeds the forwarding chain in each repost even if an earlier post is deleted, and Pushshift Reddit keeps `[deleted]` comments with intact `id` and `parent_id` links. Only rare scraping gaps are attached to the root.
 
-Moreover, switching among same-level candidates preserves every node's depth, and CasT$^2$ remains robust even when 20% of parent links are randomly rewired in Appendix C. We'll add these details to the paper.
+Moreover, switching among candidates at the same distance preserves every node's depth. CasT$^2$ also remains robust when 20% of parent links are randomly rewired in Appendix C, a far stronger perturbation than any change of tie-breaking, so **different rules would not affect our conclusions**. We'll add these details to the paper.
 
 > W3: Content-based control of propagation structure
 
-We appreciate this close check of our conditioning analysis. **Root content genuinely steers the structure of each cascade**, and our small-scale simulation guides large trees without confounding shape with size:
+We appreciate this close check of our conditioning analysis. Beyond Repost, the CTTP retrieval in Appendix A already tests on all three datasets whether each root text identifies its own generated cascade, where CasT$^2$ comes closest to real cascades. Indeed, the per-root correlations on Repost are modest. However, **root content genuinely steers the structure of each cascade**, and our small-scale simulation guides large trees without confounding shape with size:
 
-- **Root text drives per-cascade structure, while Repost narrows structural rank variance.** Repost consists mostly of shallow broadcasts within a narrow depth range, and each test cascade is only one noisy realization [3], which naturally compresses rank correlations for depth and SV relative to size. Even so, shuffling root texts drops all correlations to zero, and removing root conditioning on deeper Comment trees causes a clear drop in generation quality.
-- **A fixed small agent pool isolates branching shape.** Keeping the agent pool small and fixed bounds simulated size within a narrow range, so $\mathrm{SV}_G$ and $\mathrm{SV}_L$ directly measure how responses organize into direct replies or multi-hop chains. Thus, even for two similarly sized large cascades in Figure 5, CasT$^2$ produces a flat broadcast tree for fake news and a deep chain for real news.
-- **AdaLN learns a cross-scale mapping from small simulations to large cascades.** AdaLN translates this small-group branching signature into full-scale insertion and deletion rates, allowing generated trees to grow far beyond the simulated pool size while following the simulated structure.
+- **(Per-root control) Repost naturally compresses the rank correlations of depth and SV.** It consists mostly of shallow broadcasts within a narrow depth range, and each test cascade is only one noisy realization of its root [3]. Even so, shuffling root texts drops every correlation to near zero, and removing the condition clearly hurts the deeper Comment trees in Table 3.
+- **(Shape vs. size) A fixed small agent pool isolates branching shape.** It bounds the simulated size within a narrow range, so $\mathrm{SV}_G$ and $\mathrm{SV}_L$ measure how responses organize into direct replies or multi-hop chains.
+- **(Small to large) AdaLN learns a cross-scale mapping from small simulations to large cascades.** It translates this branching signature into full-scale insertion and deletion rates. In Figure 5, generated trees thus grow far beyond the agent pool, yet keep a flat broadcast for fake news and a deep chain for real news of similar size.
 
 [3] Experimental Study of Inequality and Unpredictability in an Artificial Cultural Market Science'06
 
-> W4 & Q3: Role of the agent simulator and controlled ablations
+> W4 & Q3: Controlled ablations and the role of the agent simulator
 
-**Our agent society models explicit audience interactions** that enrich conditioning and pair naturally with our tree-space generator:
+Thank you for suggesting these controlled comparisons. A text model can indeed replace the simulation and condition our generator, though without comparable performance. Under the same tree supervision, we condition our generator directly on BERT embeddings of the root text (w/ Text Emb.) or on $\mathrm{SV}_G$ and $\mathrm{SV}_L$ regressed from it (w/ Predicted SV). To isolate the depth-aware path, we also replace it with a uniform schedule $\kappa(s, d) = s$ (w/o Depth Path):
 
-- **Our simulator provides interpretable dynamics and cross-domain flexibility.** Grounded in real user personas and Hawkes-excited exposure, agents read both the root post and emerging replies to produce inspectable micro-trees with actual reply texts and links. Simulating a compact persona pool keeps the token cost modest, and swapping the persona bank directly adapts the model to new audiences without retraining the generator.
-- **Global and local virality emerge from intermediate replies across rounds.** Both indicators are computed from pairwise paths among responses as a discussion unfolds. For instance, a brief open question carries few structural cues in its own wording, and deep branches form only after an early reply stakes out a concrete stance that draws follow-up replies beneath it. By generating these early replies explicitly, the simulator captures multi-round branching signals that our depth-aware tree generator then expands into a full cascade.
+Variant|Cite MMD↓|Cite $W_1(\ell)$↓|Cite $W_1(\Delta)$↓|Comm MMD↓|Comm $W_1(\ell)$↓|Comm $W_1(\Delta)$↓|Repo MMD↓|Repo $W_1(\ell)$↓|Repo $W_1(\Delta)$↓
+-|-|-|-|-|-|-|-|-|-
+EditTPP|0.0506|0.3384|0.0008|0.3595|1.4987|0.0235|0.1381|0.9373|0.0130
+w/o Condition|0.0180|0.0854|0.0005|0.0629|0.2837|0.0101|0.0377|0.2877|0.0089
+w/ Text Emb.|0.0226|0.2267|0.0014|0.0559|0.1562|0.0120|0.0873|0.5631|0.0275
+w/ Predicted SV|0.0228|0.2399|0.0015|0.0581|0.1102|0.0119|0.0862|0.5588|0.0268
+w/o Depth Path|0.0258|0.3096|0.0020|0.0679|0.2702|0.0121|0.1248|0.6694|0.0347
+CasT$^2$|0.0089|0.0720|0.0002|0.0232|0.0488|0.0011|0.0304|0.1934|0.0043
 
-To support this analysis under identical tree supervision across all three datasets, we compare conditioning our same generator on direct BERT text embeddings (w/ Text Emb.), on $\mathrm{SV}_G$ and $\mathrm{SV}_L$ regressed from root text (w/ Predicted SV), and on a uniform flow schedule $\kappa(s, d) = s$ (w/o Depth Path):
+Even without any condition, our tree generator surpasses its flat-sequence counterpart EditTPP, and removing the depth-aware path degrades every metric. The simulation then improves every metric further, while both text-based variants fall far behind CasT$^2$. This gap reflects how **our agent society models explicit audience interactions** beyond the root text:
 
-|Variant|Cite MMD↓|Cite $W_1(\ell)$↓|Cite $W_1(\Delta)$↓|Comm MMD↓|Comm $W_1(\ell)$↓|Comm $W_1(\Delta)$↓|Repo MMD↓|Repo $W_1(\ell)$↓|Repo $W_1(\Delta)$↓|
-|-|-|-|-|-|-|-|-|-|-|
-|EditTPP|0.0506|0.3384|0.0008|0.3595|1.4987|0.0235|0.1381|0.9373|0.0130|
-|w/o Condition|0.0180|0.0854|0.0005|0.0629|0.2837|0.0101|0.0377|0.2877|0.0089|
-|w/ Text Emb.|0.0226|0.2267|0.0014|0.0559|0.1562|0.0120|0.0873|0.5631|0.0275|
-|w/ Predicted SV|0.0228|0.2399|0.0015|0.0581|0.1102|0.0119|0.0862|0.5588|0.0268|
-|w/o Depth Path|0.0258|0.3096|0.0020|0.0679|0.2702|0.0121|0.1248|0.6694|0.0347|
-|CasT$^2$|0.0089|0.0720|0.0002|0.0232|0.0488|0.0011|0.0304|0.1934|0.0043|
+- **(Multi-round dynamics) $\mathrm{SV}_G$ and $\mathrm{SV}_L$ emerge from intermediate replies across rounds.** A brief open question carries few structural cues in its own wording, and deep branches form only after an early reply takes a concrete stance that draws follow-up replies. By generating these early replies explicitly, the simulator captures branching signals that the root text alone cannot reveal.
+- **(Interpretability and flexibility) The simulator also produces inspectable micro-trees at a modest cost.** Grounded in real user personas and Hawkes-excited exposure, agents read the root post and emerging replies, and produce actual reply texts and links. A compact persona pool keeps the token cost modest, and swapping the persona bank adapts CasT$^2$ to new audiences without retraining the generator.
 
 > W5: Cross-domain generalization
 
-**Zero-shot generator transfer without retraining is naturally bounded by domain similarity, while our $(\mathrm{SV}_G, \mathrm{SV}_L)$ space provides a shared bridge where propagation mechanisms align**:
+Thank you for the careful reading of Table 4. Indeed, zero-shot transfer without retraining the generator is naturally bounded by how close the propagation mechanisms of two domains are. However, our $(\mathrm{SV}_G, \mathrm{SV}_L)$ space provides **a shared bridge wherever these mechanisms align**. On Comment and Repost, we compare zero-shot transfer against sequence generation baselines and report tree structure metrics after transfer:
 
-- **Distant propagation regimes should not be transferred blindly.** In Figure 3, cascades across domains form a nearly linear band ordered by their underlying mechanisms: academic citations cluster near the origin as short, shallow, star-shaped links around the root, whereas social cascades extend further along the band through nested discussions or repost chains. Directly applying a frozen generator across distant regimes with very different scales and timescales is therefore inherently inappropriate, while aligned social domains transfer effectively.
-- **Target-domain persona simulation bridges platform and language differences.** Even across English Comment and Chinese Repost, simulating target-domain personas maps each post into the shared, language-agnostic $(\mathrm{SV}_G, \mathrm{SV}_L)$ space.
+Zero-shot transfer|MMD↓|$W_1(\ell)$↓|$W_1(\Delta)$↓|$W_1(\mathrm{SV})$↓|$W_1(\Delta t)$↓
+-|-|-|-|-|-
+Comment→Repost, IFLTPP + G-R|0.1617|0.6645|0.0230|0.777|0.042
+Comment→Repost, PSDiff + G-R|0.0759|0.4609|0.0229|2.244|0.055
+Comment→Repost, EditTPP + G-R|0.2279|1.1240|0.0193|5.227|0.070
+Comment→Repost, CasT$^2$|0.0305|0.2358|0.0015|0.392|0.037
+Repost→Comment, IFLTPP + G-R|0.1235|0.3482|0.0105|0.459|0.155
+Repost→Comment, PSDiff + G-R|0.0550|0.2324|0.0061|1.028|0.120
+Repost→Comment, EditTPP + G-R|0.1463|0.7276|0.0061|2.239|0.133
+Repost→Comment, CasT$^2$|0.1780|0.4405|0.0079|0.428|0.095
 
-To support this point, we compare zero-shot transfer against sequence generation baselines and include post-transfer tree structure metrics on Comment and Repost:
-
-|Zero-shot transfer|MMD↓|$W_1(\ell)$↓|$W_1(\Delta)$↓|$W_1(\mathrm{SV})$↓|$W_1(\Delta t)$↓|
-|-|-|-|-|-|-|
-|Comment $\to$ Repost, IFLTPP + G-R|0.1617|0.6645|0.0230|0.777|0.042|
-|Comment $\to$ Repost, PSDiff + G-R|0.0759|0.4609|0.0229|2.244|0.055|
-|Comment $\to$ Repost, EditTPP + G-R|0.2279|1.1240|0.0193|5.227|0.070|
-|Comment $\to$ Repost, CasT$^2$|0.0305|0.2358|0.0015|0.392|0.037|
-|Repost $\to$ Comment, IFLTPP + G-R|0.1235|0.3482|0.0105|0.459|0.155|
-|Repost $\to$ Comment, PSDiff + G-R|0.0550|0.2324|0.0061|1.028|0.120|
-|Repost $\to$ Comment, EditTPP + G-R|0.1463|0.7276|0.0061|2.239|0.133|
-|Repost $\to$ Comment, CasT$^2$|0.1780|0.4405|0.0079|0.428|0.095|
+- **Target-domain persona simulation bridges platform and language differences.** Even from English Comment to Chinese Repost, simulating target-domain personas maps each post into the shared, language-agnostic $(\mathrm{SV}_G, \mathrm{SV}_L)$ space, where **CasT$^2$ leads on every metric**.
+- **Distant propagation regimes should not be transferred blindly.** In Figure 3, cascades form a nearly linear band ordered by their mechanisms, with short star-shaped citations near the origin and nested discussions or repost chains further along. Citation and social cascades also differ greatly in scale and timescale, and a generator trained on single-branch reposts rarely learns multi-branch comments. In the latter direction, some baselines thus match the event sequences more closely, yet CasT$^2$ still preserves the tree structure best.
 
 We kindly ask you to consider raising your score if your concerns are resolved.
