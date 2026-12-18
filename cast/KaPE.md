@@ -2,13 +2,13 @@ We appreciate your detailed feedback and constructive questions. Below we addres
 
 > W1 & Q2: Per-root content control and direct text-conditioning baselines
 
-Root content genuinely steers each generated cascade, and **explicit multi-round audience simulation provides richer structural signals than direct text encoding or SV regression**:
+Root content does steer individual cascades, and **simulating audience responses provides structural signals that direct text encoders and regressors miss**:
 
-- **Contrastive retrieval confirms faithful per-root matching across all three datasets.** Distribution-level metrics in Table 2 compare marginal cascade distributions, whereas the CTTP score in Appendix A directly evaluates whether each root text retrieves its own generated cascade tree from a candidate set. Across Citation, Comment, and Repost, CasT$^2$ attains the highest retrieval accuracy among all methods and reaches 86.7% to 94.2% of the real-cascade upper bound.
-- **Repost's shallow broadcast regime naturally compresses rank variance for SV.** Most repost cascades form shallow broadcasts within a narrow depth range, and each observed cascade is a single noisy realization [1], which compresses rank correlations for SV relative to size. Even so, shuffling root texts drops all correlations in Appendix B to zero, and Figure 5 shows that for two cascades of similar size, root content steers fake news into a flat broadcast and real news into a deep chain.
-- **Global and local virality emerge from intermediate replies across rounds.** Both indicators depend on pairwise paths among responses as a thread unfolds. For instance, a brief open question carries few structural cues in its own wording, and deep branches form only after an early reply stakes out a concrete stance that draws follow-up replies beneath it. By generating these early replies explicitly, our simulator captures multi-round branching signals that static root-text embeddings or direct SV regressors miss.
+- The CTTP retrieval score in Appendix A directly tests whether each root text matches its own generated cascade tree. CasT$^2$ **achieves the highest accuracy on all three datasets**, reaching 86.7% to 94.2% of the real-cascade bound.
+- On Repost specifically, **shallow broadcast trees leave a narrow SV range**, and each observed cascade is only one stochastic realization [1], which compresses rank correlation for SV relative to size. Even so, shuffling root texts drops every correlation to zero.
+- More fundamentally, **global and local virality emerge from intermediate replies across rounds**. A brief open question offers few structural cues in its wording alone, and deep branches form only after early replies stake out stances that draw follow-ups. Explicit simulation captures these multi-round branching signals before our generator expands them into full cascades.
 
-To support this analysis across all three datasets, we compare conditioning our same tree generator on direct BERT text embeddings as w/ Text Emb. and on $\mathrm{SV}_G, \mathrm{SV}_L$ regressed from root text as w/ Predicted SV:
+Below we compare conditioning our same tree generator on direct BERT embeddings and on $\mathrm{SV}_G, \mathrm{SV}_L$ regressed from root text across all three datasets:
 
 |Variant|Cite MMD↓|Cite $W_1(\ell)$↓|Cite $W_1(\Delta)$↓|Comm MMD↓|Comm $W_1(\ell)$↓|Comm $W_1(\Delta)$↓|Repo MMD↓|Repo $W_1(\ell)$↓|Repo $W_1(\Delta)$↓|
 |-|-|-|-|-|-|-|-|-|
