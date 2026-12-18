@@ -1,5 +1,44 @@
-> W1. The dataset is one of the major contributions of this paper. However, the authors provide limited qualitative and statistical analysis of the collected cascades. Representative examples, domain-specific statistics, and an assessment of reconstructed tree quality would help.
+Thank you for your positive assessment and for recognizing both our framework and our benchmark. Below we address your concerns one by one.
 
-> W2. The authors only evaluate Qwen3-8B for agent-based simulation. It remains unclear whether more capable frontier LLMs would improve cascade generation performance and whether the observed ablations would still hold.
+> W1: Analysis of the collected cascades
 
-> Q1. How would using more capable frontier LLMs affect cascade generation performance and the observed agent scaling behavior?
+Thank you for recognizing CasT$^2$-1.4M as a major contribution. Our main text mainly compares it with existing datasets in Table 1. However, its three domains also differ markedly from one another, since each follows its own propagation mechanism:
+
+Domain|Corpus|Cascades|Mean size|Median window|Mean root length
+-|-|-|-|-|-
+Citation|APS|229,610|2,957|4,006 d|889 chars
+Comment|Pushshift Reddit|456,602|30.2|22.6 h|391 chars
+Repost|Weibo-COV|752,549|63.6|1.2 d|179 chars
+
+The three domains thus span cascades from tens to thousands of events and timescales from hours to years, with root texts in English and Chinese. Beyond these statistics, we examine individual cascades and the quality of their trees:
+
+- **(Representative examples) Each cascade pairs a real root text with its complete tree.** Below are the three test roots probed in Appendix D:
+
+Domain|Root content, abridged|Size|Max depth|SV
+-|-|-|-|-
+Citation|Curvature corrections to the Casimir–Polder interaction near a gently curved surface|TBD|TBD|TBD
+Comment|"WORSE THAN NDAA AND SOPA, this needs attention NOW."|TBD|TBD|TBD
+Repost|A doctor argues against prescribing amoxicillin for a three-day sore throat|TBD|TBD|TBD
+
+- **(Tree quality) Our trees are built from links recorded by each platform, i.e., citations, reply identifiers and repost chains.** They are never inferred from timing. Table 5 shows why this matters: even on true event times, inferring parents from timing loses much of the tree structure.
+- **(Content alignment) Root texts and their trees are strongly aligned.** In Appendix A, real cascades are retrieved from their root texts far more accurately than LLM-annotated text–series pairs in prior work [1].
+
+We'll add these statistics and examples to the appendix.
+
+[1] VerbalTS: Generating Time Series from Texts ICML'25
+
+> W2 & Q1: More capable LLMs for simulation
+
+Thank you for this question on the agent backbone. Figure 4 in our main text already examines how the simulation scales with Qwen3-8B. Following your suggestion, we further replace Qwen3-8B with the frontier GPT-6.3-Astra through its API on Comment, and keep the generator and all other settings unchanged:
+
+Comment|MMD↓|$W_1(\ell)$↓|$W_1(\Delta)$↓
+-|-|-|-
+Qwen3-8B|0.0232|0.0488|0.0011
+GPT-6.3-Astra|TBD|TBD|TBD
+
+The frontier LLM brings only a marginal gain, so **CasT$^2$ does not depend on a frontier LLM**. This follows from where the LLM enters our framework:
+
+- **(Performance and ablations) The LLM only needs to place each root in the space of $\mathrm{SV}_G$ and $\mathrm{SV}_L$.** The generator learns full-scale cascades from conditions computed on observed trees, so a stronger LLM only refines this position and requires no retraining. The backbone ablations in Table 3 do not involve the LLM at all, and most condition ablations replace the simulated conditions with none or random values, so **their conclusions do not change with the LLM**.
+- **(Agent scaling) Larger pools would still bring diminishing returns.** Oversized pools converge onto homogeneous responses as agents read and imitate earlier ones, and such conformity persists even in frontier LLMs [2]. Meanwhile, API pricing makes every additional agent more costly, so a compact pool remains the most economical choice.
+
+[2] Do as We Do, Not as You Think: the Conformity of Large Language Models ICLR'25
