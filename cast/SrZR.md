@@ -4,11 +4,11 @@ Thank you for your thoughtful review and for recognizing the value of modeling p
 
 Thank you for raising this question. Following edit-based flow matching [1, 2], Eq. (5) mixes noise and data independently at each position, so a child may indeed switch to data before its parent does. However, **such states need no repair and still remain valid trees**:
 
-- **Flow matching only requires its final samples to be valid.** Intermediate states serve as inputs from which the model learns the edits toward data. Discrete diffusion and flow matching on graphs likewise noise each node and edge independently, so their intermediate graphs need not satisfy structural constraints such as connectivity or valency [3, 4].
-- **Our intermediate states still form valid trees.** A child keeps its recorded parent time, which always precedes its own time, and links to the nearest earlier event matching it. An early child thus attaches to an existing predecessor until its data parent arrives and then links to it exactly, so the state converges to the data tree at $s = 1$. At test time, generation only grows new nodes from existing ones through structure-preserving edits.
-- **Independent mixing also yields a closed-form edit rate at every position.** Since trees vary in size, noise and data are aligned by position, and each unaligned slot supervises an insertion or deletion with weight $\partial_s \kappa / (1 - \kappa)$. Waiting on parents would couple all positions and lose this closed form, while our depth schedule already brings shallow events in earlier on average, matching how cascades grow stochastically from the root outward.
+- **Flow matching only requires its final samples to be valid.** Intermediate states serve as inputs from which the model learns the edits toward data. Discrete diffusion and flow matching on graphs likewise noise each node and edge independently, so their intermediate graphs need not be valid either [3, 4].
+- **Our intermediate states still form valid trees.** A child keeps its recorded parent time and links to the nearest earlier event matching it. An early child thus attaches to an existing predecessor until its data parent arrives and then links to it exactly, so the state converges to the data tree at $s = 1$. At test time, generation only grows new nodes from existing ones through structure-preserving edits.
+- **Independent mixing also gives every edit rate a closed form along this path.** Since trees vary in size, noise and data are aligned by position, and each unaligned slot supervises an insertion or deletion with weight $\partial_s \kappa / (1 - \kappa)$, exactly the rate at which Eq. (5) switches it to data. Waiting on parents would couple all positions and lose this closed form, while our depth schedule already brings shallow events in earlier on average, matching how cascades grow stochastically from the root outward.
 
-As for the depth cap $D$, we set it to the maximum depth of each dataset as a bound on the depth embedding table. Even if a generated branch exceeds $D$ and caps its depth index, the output tree is reconstructed solely from parent timestamps, so **this bound never distorts the actual tree structure**. We'll clarify this in the paper.
+As for the depth cap $D$, we set it to the maximum depth of each dataset, so **data trees are never truncated** and their recorded depths always match their actual depths. The cap only affects noise trees and generated branches deeper than any observed cascade, where the depth index merely feeds the depth embedding. The output tree is reconstructed solely from parent timestamps, so this bound never distorts the actual tree structure. We'll clarify this in the paper.
 
 [1] Edit Flows: Variable Length Discrete Flow Matching with Sequence-Level Edit Operations NeurIPS'25
 
@@ -20,10 +20,10 @@ As for the depth cap $D$, we set it to the maximum depth of each dataset as a bo
 
 > W2 & Q2: Construction of propagation trees
 
-We apologize for omitting these construction details. Our pipeline assigns every node a unique parent and keeps propagation chains intact:
+We apologize for omitting these construction details. Our pipeline assigns every node a unique parent, and missing links are rare:
 
 - Each comment or repost records a unique parent through reply identifiers or repost chains, so only Citation needs a rule. We run breadth-first search from the root and **select the cited paper closest to the root** as the parent, with ties going to the earliest-published paper and then to the one cited first in the text.
-- Missing parents and truncated chains **rarely occur, owing to how each corpus records links**. APS is an archival corpus without deleted papers, and our search only traverses intact in-corpus citations. Weibo embeds the forwarding chain in each repost even if an earlier post is deleted, and Pushshift Reddit keeps `[deleted]` comments with intact `id` and `parent_id` links. Only rare scraping gaps are attached to the root.
+- Missing parents and truncated chains **rarely occur, owing to how each corpus records links**. APS is an archival corpus without deleted papers, and our search only traverses intact in-corpus citations. Weibo embeds the forwarding chain in each repost even if an earlier post is deleted, and Pushshift Reddit keeps deleted comments with their reply links intact. The rare scraping gaps on Reddit are attached to the root.
 
 Moreover, switching among candidates at the same distance preserves every node's depth. CasT$^2$ also remains robust when 20% of parent links are randomly rewired in Appendix C, a far stronger perturbation than any change of tie-breaking, so **different rules would not affect our conclusions**. We'll add these details to the paper.
 
@@ -32,14 +32,14 @@ Moreover, switching among candidates at the same distance preserves every node's
 We appreciate this close check of our conditioning analysis. Beyond Repost, the CTTP retrieval in Appendix A already tests on all three datasets whether each root text identifies its own generated cascade, where CasT$^2$ comes closest to real cascades. Indeed, the per-root correlations on Repost are modest. However, **root content genuinely steers the structure of each cascade**, and our small-scale simulation guides large trees without confounding shape with size:
 
 - **(Per-root control) Repost naturally compresses the rank correlations of depth and SV.** It consists mostly of shallow broadcasts within a narrow depth range, and each test cascade is only one noisy realization of its root [5]. Even so, shuffling root texts drops every correlation to near zero, and removing the condition clearly hurts the deeper Comment trees in Table 3.
-- **(Shape vs. size) A fixed small agent pool isolates branching shape.** It bounds the simulated size within a narrow range, so $\mathrm{SV}_G$ and $\mathrm{SV}_L$ measure how responses organize into direct replies or multi-hop chains.
+- **(Shape vs. size) A fixed small agent pool limits the effect of size on SV.** It bounds the simulated size within a narrow range, so $\mathrm{SV}_G$ and $\mathrm{SV}_L$ mainly reflect whether responses form direct replies or multi-hop chains.
 - **(Small to large) AdaLN learns a cross-scale mapping from small simulations to large cascades.** It translates this branching signature into full-scale insertion and deletion rates. In Figure 5, generated trees thus grow far beyond the agent pool, yet keep a flat broadcast for fake news and a deep chain for real news of similar size.
 
 [5] Experimental Study of Inequality and Unpredictability in an Artificial Cultural Market Science'06
 
 > W4 & Q3: Controlled ablations and the role of the agent simulator
 
-Thank you for suggesting these controlled comparisons. A text model can indeed replace the simulation and condition our generator, though without comparable performance. Under the same tree supervision, we condition our generator directly on BERT embeddings of the root text (w/ Text Emb.) or on $\mathrm{SV}_G$ and $\mathrm{SV}_L$ regressed from it (w/ Predicted SV). To isolate the depth-aware path, we also replace it with a uniform schedule $\kappa(s, d) = s$ (w/o Depth Path):
+Thank you for suggesting these controlled comparisons. A text model can indeed replace the simulation and condition our generator, though without comparable performance. Existing generation baselines output flat sequences without parent links, so our generator without any condition (w/o Condition) serves as the baseline trained with the same tree supervision. Under this supervision, we further condition the generator directly on BERT embeddings of the root text (w/ Text Emb.) or on $\mathrm{SV}_G$ and $\mathrm{SV}_L$ regressed from it (w/ Predicted SV). Unlike the DDPM variant, w/o Depth Path only replaces the depth-aware path with a uniform schedule $\kappa(s, d) = s$:
 
 Variant|Cite MMD↓|Cite $W_1(\ell)$↓|Cite $W_1(\Delta)$↓|Comm MMD↓|Comm $W_1(\ell)$↓|Comm $W_1(\Delta)$↓|Repo MMD↓|Repo $W_1(\ell)$↓|Repo $W_1(\Delta)$↓
 -|-|-|-|-|-|-|-|-|-
@@ -53,7 +53,7 @@ CasT$^2$|0.0089|0.0720|0.0002|0.0232|0.0488|0.0011|0.0304|0.1934|0.0043
 Even without any condition, our tree generator surpasses its flat-sequence counterpart EditTPP, and removing the depth-aware path degrades every metric. The simulation then improves every metric further, while both text-based variants fall far behind CasT$^2$. This gap reflects how **our agent society models explicit audience interactions** beyond the root text:
 
 - **(Multi-round dynamics) $\mathrm{SV}_G$ and $\mathrm{SV}_L$ emerge from intermediate replies across rounds.** A brief open question carries few structural cues in its own wording, and deep branches form only after an early reply takes a concrete stance that draws follow-up replies. By generating these early replies explicitly, the simulator captures branching signals that the root text alone cannot reveal.
-- **(Interpretability and flexibility) The simulator also produces inspectable micro-trees at a modest cost.** Grounded in real user personas and Hawkes-excited exposure, agents read the root post and emerging replies, and produce actual reply texts and links. A compact persona pool keeps the token cost modest, and swapping the persona bank adapts CasT$^2$ to new audiences without retraining the generator.
+- **(Cost) This benefit comes at a modest cost, together with interpretable outputs.** A compact persona pool keeps the token cost per root low in Figure 4. Grounded in real user personas and Hawkes-excited exposure, the agents also produce inspectable micro-trees with actual replies, and swapping the persona bank adapts CasT$^2$ to new audiences without retraining the generator.
 
 > W5: Cross-domain generalization
 
@@ -71,6 +71,6 @@ Repost→Comment, EditTPP + G-R|0.1463|0.7276|0.0061|2.239|0.133
 Repost→Comment, CasT$^2$|0.1780|0.4405|0.0079|0.428|0.095
 
 - **Target-domain persona simulation bridges platform and language differences.** Even from English Comment to Chinese Repost, simulating target-domain personas maps each post into the shared, language-agnostic $(\mathrm{SV}_G, \mathrm{SV}_L)$ space, where **CasT$^2$ leads on every metric**.
-- **Distant propagation regimes should not be transferred blindly.** In Figure 3, cascades form a nearly linear band ordered by their mechanisms, with short star-shaped citations near the origin and nested discussions or repost chains further along. Citation and social cascades also differ greatly in scale and timescale, and a generator trained on single-branch reposts rarely learns multi-branch comments. In the latter direction, some baselines thus match the event sequences more closely, yet CasT$^2$ still preserves the tree structure best.
+- **Distant propagation regimes should not be transferred blindly.** In Figure 3, cascades form a nearly linear band ordered by their mechanisms, from shallow citations near the origin to deeper social cascades further along. Citation and social cascades also differ greatly in scale and timescale, and a generator trained on single-branch reposts rarely learns multi-branch comments. From Repost to Comment, some baselines thus match the event sequences more closely, yet CasT$^2$ still preserves the tree structure best.
 
 We kindly ask you to consider raising your score if your concerns are resolved.
