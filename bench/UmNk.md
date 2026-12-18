@@ -16,8 +16,8 @@ Share|TBD|TBD
 
 We appreciate this forward-looking suggestion. Indeed, real social graphs can exceed the context window, and agents with SQL or graph tools would read them more precisely. However, **WhoAct evaluates what tools cannot replace**:
 
-- **(Future outcomes) No tool returns what has not happened yet.** Over half of our tasks ask about interactions after the cutoff. Tools can retrieve the past, yet forecasting how users will act still requires reasoning over their identities and behavior.
-- **(Reasoning about users) LLM-based social simulation and diffusion prediction rely on exactly this ability.** Agents read other users and their posts in context before deciding how to act [2], and diffusion models built on LLMs reason over user semantics directly [3]. Even with tools, graph agents remain weakest on open-ended questions [4], as our related work already discusses.
+- **(Future outcomes) No tool returns what has not happened yet.** As Table 2 in our main text lists, over half of our tasks ask about interactions after the cutoff. Tools can retrieve the past, yet forecasting how users will act still requires reasoning over their identities and behavior.
+- **(Reasoning about users) LLM-based social simulation and diffusion prediction rely on exactly this ability.** Agents read other users and their posts in context before deciding how to act [2], and diffusion models built on LLMs reason over user semantics directly [3]. Our related work already covers such tool-based benchmarks, and even with tools, graph agents remain weakest on open-ended questions [4].
 
 Our cascades are also far smaller than whole platforms. As Table 1 in our main text reports, the largest instance contains 5,411 users, which fits the context windows of all evaluated models. Our relational database and verified queries directly support tool-using agents, and combining tools with in-context reasoning is **a new direction that WhoAct opens to the community**.
 
