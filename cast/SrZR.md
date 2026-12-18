@@ -46,9 +46,9 @@ To support this analysis under identical tree supervision across all three datas
 |-|-|-|-|-|-|-|-|-|-|
 |EditTPP|0.0506|0.3384|0.0008|0.3595|1.4987|0.0235|0.1381|0.9373|0.0130|
 |w/o Condition|0.0180|0.0854|0.0005|0.0629|0.2837|0.0101|0.0377|0.2877|0.0089|
-|w/ Text Emb.|TBD|TBD|TBD|TBD|TBD|TBD|TBD|TBD|TBD|
-|w/ Predicted SV|TBD|TBD|TBD|TBD|TBD|TBD|TBD|TBD|TBD|
-|w/o Depth Path|TBD|TBD|TBD|TBD|TBD|TBD|TBD|TBD|TBD|
+|w/ Text Emb.|0.0226|0.2267|0.0014|0.0559|0.1562|0.0120|0.0873|0.5631|0.0275|
+|w/ Predicted SV|0.0228|0.2399|0.0015|0.0581|0.1102|0.0119|0.0862|0.5588|0.0268|
+|w/o Depth Path|0.0258|0.3096|0.0020|0.0679|0.2702|0.0121|0.1248|0.6694|0.0347|
 |CasT$^2$|0.0089|0.0720|0.0002|0.0232|0.0488|0.0011|0.0304|0.1934|0.0043|
 
 > W5: Cross-domain generalization
@@ -62,13 +62,13 @@ To support this point, we compare zero-shot transfer against sequence generation
 
 |Zero-shot transfer|MMD↓|$W_1(\ell)$↓|$W_1(\Delta)$↓|$W_1(\mathrm{SV})$↓|$W_1(\Delta t)$↓|
 |-|-|-|-|-|-|
-|Comment $\to$ Repost, IFLTPP + G-R|TBD|TBD|TBD|TBD|TBD|
-|Comment $\to$ Repost, PSDiff + G-R|TBD|TBD|TBD|TBD|TBD|
-|Comment $\to$ Repost, EditTPP + G-R|TBD|TBD|TBD|TBD|TBD|
-|Comment $\to$ Repost, CasT$^2$|0.0305|0.2358|0.0015|TBD|TBD|
-|Repost $\to$ Comment, IFLTPP + G-R|TBD|TBD|TBD|TBD|TBD|
-|Repost $\to$ Comment, PSDiff + G-R|TBD|TBD|TBD|TBD|TBD|
-|Repost $\to$ Comment, EditTPP + G-R|TBD|TBD|TBD|TBD|TBD|
-|Repost $\to$ Comment, CasT$^2$|0.1780|0.4405|0.0079|TBD|TBD|
+|Comment $\to$ Repost, IFLTPP + G-R|0.1617|0.6645|0.0230|0.777|0.042|
+|Comment $\to$ Repost, PSDiff + G-R|0.0759|0.4609|0.0229|2.244|0.055|
+|Comment $\to$ Repost, EditTPP + G-R|0.2279|1.1240|0.0193|5.227|0.070|
+|Comment $\to$ Repost, CasT$^2$|0.0305|0.2358|0.0015|0.392|0.037|
+|Repost $\to$ Comment, IFLTPP + G-R|0.1235|0.3482|0.0105|0.459|0.155|
+|Repost $\to$ Comment, PSDiff + G-R|0.0550|0.2324|0.0061|1.028|0.120|
+|Repost $\to$ Comment, EditTPP + G-R|0.1463|0.7276|0.0061|2.239|0.133|
+|Repost $\to$ Comment, CasT$^2$|0.1780|0.4405|0.0079|0.428|0.095|
 
 We kindly ask you to consider raising your score if your concerns are resolved.
