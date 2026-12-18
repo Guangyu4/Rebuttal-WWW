@@ -41,15 +41,15 @@ Share|TBD|TBD
 
 Thank you for suggesting this cleaner design. Indeed, Struct. rescores the original answer instead of querying a model that sees only behavior edges, and the random walk follows both edge types, so shuffling identities could also reorder users. Following your suggestion, we hold the user order of the original walk fixed and score each model on the same historical identity questions under three inputs. The original input reuses the answers in Table 3, and only the other two are rerun. The original and shuffled inputs are scored against their own ground truth, while the masked input, which removes both identity edges and community labels, is scored against the original one:
 
-Avg. of three platforms|Original|Shuffled|Shuf. in Table 4|Masked
--|-|-|-|-
-GPT-6.1 Sol|TBD|TBD|67.3|TBD
-Claude-Opus-5.5|TBD|TBD|82.5|TBD
-Gemini-3.8-Flash|TBD|TBD|75.4|TBD
-Grok-4.7|TBD|TBD|71.4|TBD
-Qwen3.8-Max|TBD|TBD|51.0|TBD
-DeepSeek-V4.1-Flash|TBD|TBD|90.6|TBD
-GLM-5.3|TBD|TBD|56.9|TBD
-Kimi-K3|TBD|TBD|16.1|TBD
+Avg. of three platforms|Original|Shuffled|Masked
+-|-|-|-
+GPT-6.1 Sol|TBD|TBD|TBD
+Claude-Opus-5.5|TBD|TBD|TBD
+Gemini-3.8-Flash|TBD|TBD|TBD
+Grok-4.7|TBD|TBD|TBD
+Qwen3.8-Max|TBD|TBD|TBD
+DeepSeek-V4.1-Flash|TBD|TBD|TBD
+GLM-5.3|TBD|TBD|TBD
+Kimi-K3|TBD|TBD|TBD
 
-A model that draws on identity **keeps its score after shuffling but loses it once identity is masked**. [TBD, if confirmed: Fixing the user order barely changes the shuffled scores in Table 4, while masking identity sharply lowers them.] The masked input thus gives the structure-only reference directly, and we'll replace Struct. in Table 4 with it.
+A model that draws on identity **keeps its score after shuffling but loses it once identity is masked**. [TBD: one sentence on what the table shows.] The masked input thus gives the structure-only reference directly, and we'll replace Struct. in Table 4 with it.
