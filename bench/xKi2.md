@@ -1,25 +1,63 @@
-> W1. One LLM generates and evaluates the whole benchmark. GPT-6.1 Sol creates the questions, SQL answers, and back-translated ones, and transcribes each model answer as well (Section 4.1). It is also among the evaluated models.
+Thank you for the detailed review and for finding the idea of our benchmark good. Below we address your concerns one by one.
 
-> W2. Human validation of ground truth is not conducted. The only verification is BERT similarity of SQL answer and question above 0.7 threshold, determined from a single example (Section 4.5, Fig 3)
+> W1 & S2: Use of a single LLM
 
-> W3. the identity test does not prove what is claimed in the title. the shuffle of identity edges changes the input, hence any model that reads the input should provide a new response (Section 4.3). Here 'identity' includes prior-interactions edges and Louvain communities, that also belong to the graph structure.
+Thank you for raising this concern. Indeed, GPT-6.1 Sol builds WhoAct, transcribes the answers, and is also among the evaluated models. However, **it never judges an answer itself**. Every ground truth comes from executing SQL, and the reader only copies each free-form answer into fields. GPT-6.1 Sol also ranks only ninth among the 17 LLMs in Table 3 of our main text, with no sign of favoring its own questions. Following your suggestion, we transcribe all answers again with Claude-Haiku-4.5, which is not evaluated in WhoAct:
 
-> W4. Difficulty levels do not stand in results. L3 questions often get a higher score than L2 or L1. For instance, Claude-Opus-5.5 on Twitter history: 64.5 and 100.0 respectively (Table 3). There are roughly 100 questions per cell, a single test run without confidence intervals.
+New reader|Field agreement with GPT-6.1 Sol|Spearman ρ of model ranking
+-|-|-
+Claude-Haiku-4.5|TBD|TBD
 
-> W5. There is not a single non-LLM baseline. Future tasks are cascade prediction, however neither any graph-based cascade model from Table 1a nor a simple heuristic is evaluated.
+[TBD: one sentence interpreting the table.]
 
-> W6. Overall, the idea of the benchmark seems to be good, however the ground truth validation is done based on one unverified LLM pipeline, and the main claim related to identity is not much different from the statement by definition.
+> W2 & Q1 & S1: Human verification of the ground truth
 
-> Q1. How many SQL answers are right according to the verification by a human?
+We appreciate this suggestion. To choose the threshold of 0.7, we labeled sampled back-translations by whether their SQL computes what the question asks, and Figure 3 shows only one typical pair among them. Following your suggestion, we randomly sample 100 retained questions, and two annotators verify each answer key against a reference query written by hand:
 
-> Q2. How a simple heuristic baseline performs on the future tasks?
+100 random questions|Answer key correct|Transcription correct
+-|-|-
+Share|TBD|TBD
 
-> Q3. Why L3 tasks usually get a higher score than L1 or L2, despite the growth in the number of reasoning steps?
+[TBD: one sentence interpreting the table.] **This verification also covers the error rate you ask for in S1**, and we'll add it to the paper.
 
-> S1. Human verification of a sample of SQL answers and question should be done, along with an error rate.
+> W3 & W6 & S4: Design of the identity test
 
-> S2. A different model should be used for the reading answer part or parsing with rules should be applied.
+Thank you for this insightful analysis. Indeed, identity edges and communities also belong to the graph, and shuffling them changes the input. However, our test separates them from **the cascade structure, i.e., the reposts and replies within the cascade**, which stays unchanged. Changing an answer alone also earns no credit, since Shuf. scores the new answer against the recomputed ground truth. Whether LLMs follow the new identities is thus an empirical question, and Table 4 shows that the weakest models stay at or even below Struct.
 
-> S3. Simple baselines should be introduced for future tasks, e.g., "most descendants so far", or a trained cascade predictor. - Confidence interval and rationale of L3 being easier than L1 should be reported.
+Following your suggestion, we redesign the test to measure the contribution of identity directly. We hold the user order fixed and score each model on the same historical identity questions under three inputs. The original and shuffled inputs are scored against their own ground truth, while the masked input, which removes both identity edges and community labels, is scored against the original one:
 
-> S4. The identity test should be redesigned to make the test independent from it, then compare its contribution.
+Avg. of three platforms|Original|Shuffled|Masked
+-|-|-|-
+GPT-6.1 Sol|TBD|TBD|TBD
+Claude-Opus-5.5|TBD|TBD|TBD
+Gemini-3.8-Flash|TBD|TBD|TBD
+Grok-4.7|TBD|TBD|TBD
+Qwen3.8-Max|TBD|TBD|TBD
+DeepSeek-V4.1-Flash|TBD|TBD|TBD
+GLM-5.3|TBD|TBD|TBD
+Kimi-K3|TBD|TBD|TBD
+
+The drop from Original to Masked gives **the contribution of identity, independent of shuffling**. [TBD: one sentence on what the table shows.]
+
+> W4 & Q3 & S3: Difficulty levels and confidence intervals
+
+Thank you for the close reading of Table 3. Indeed, L3 often scores above L2 or even L1, as for Claude-Opus-5.5 on Twitter history, so our claim should contrast atomic with composite questions, and we will revise it accordingly. Nevertheless, this contrast holds when we average all 17 LLMs, with 95% confidence intervals from a bootstrap that resamples whole cascades:
+
+History, avg. of 17 LLMs|L1|L2|L3
+-|-|-|-
+Score|85.7|63.3|59.3
+95% CI|TBD|TBD|TBD
+
+L3 contains a single composition, in which each step narrows the scope of the next, so its final answer covers only a few entities. Its score therefore reflects this one task rather than a general trend, and a model that handles it well can score perfectly. We'll report such intervals for every cell of Table 3.
+
+> W5 & Q2 & S3: Non-LLM baselines for future tasks
+
+Thank you for this valuable suggestion. The cascade models in Table 1 each target a single atomic question, such as cascade size or the next participant, and cannot answer our composite questions. Following your suggestion, we evaluate a heuristic that **assumes the observed cascade simply continues**. Since each query encodes its target period as a timestamp condition, we shift this period back to the observed window, so the heuristic answers, for example, which users have the most descendants so far:
+
+Future|Weibo|Twitter|Reddit
+-|-|-|-
+Heuristic|TBD|TBD|TBD
+Avg. of 17 LLMs|59.7|59.9|55.1
+Best LLM|79.0|73.8|78.0
+
+[TBD: one sentence interpreting the table.] We'll add this baseline to Table 3.

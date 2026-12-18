@@ -5,10 +5,10 @@ Thank you for the detailed review and for recognizing our comprehensive evaluati
 We apologize for the overlapping terms, which made the paper hard to follow. WhoAct is organized in three levels, each built from the previous one:
 
 - **Atomic questions** are the seven research problems A1–A7 distilled from prior studies in Section 3.1 of our main text.
-- **Tasks** are the 27 templates in Table 2 of our main text. Each chains one to three atomic questions and asks about either historical mechanisms or future outcomes.
+- **Tasks** are the 27 templates in Table 2. Each chains one to three atomic questions and asks about either historical mechanisms or future outcomes.
 - **Questions** are the 2,791 instances written by applying each task to a specific cascade, so each task yields about 100 questions. **Each question has its own SQL query**, since its users, time windows and cutoff differ.
 
-Hatched users in Figure 1 of our main text join after the observation cutoff, so they appear only in the ground truth of future questions. We'll unify these terms and define them all in Section 2.
+Hatched users in Figure 1 join after the observation cutoff, so they appear only in the ground truth of future questions. We'll unify these terms and define them all in Section 2.
 
 > Q1: Time range of identity edges
 
@@ -16,7 +16,7 @@ Thank you for this question. An identity edge in $E_i$ links two participants wh
 
 > W2 & W3: Validity of the answer key
 
-Thank you for this careful examination of our pipeline. Indeed, the 27 tasks could be answered by fixed queries, and embedding similarity alone cannot certify that a query is correct. However, each question applies its task with its own scope, such as candidate users, time windows and thresholds, and a query generated from the question itself stays tied to that wording. This design also lets WhoAct grow to new tasks without hand-writing queries. As Section 3.3 in our main text describes, back-translation then compares what is asked with what is computed, since the translation LLM sees only the SQL and explains it in natural language [1, 2].
+Thank you for this careful examination of our pipeline. Indeed, the 27 tasks could be answered by fixed queries, and embedding similarity alone cannot certify that a query is correct. However, each question applies its task with its own scope, such as candidate users, time windows and thresholds, and a query generated from the question itself stays tied to that wording. This design also lets WhoAct grow to new tasks without hand-writing queries. Back-translation in Section 3.3 then compares what is asked with what is computed, since the translation LLM sees only the SQL and explains it in natural language [1, 2].
 
 Following your suggestion, we now validate the answer key against **reference queries written by hand**. Since checking every question by hand is costly, we randomly sample 100 questions. For each one, two annotators write and test a reference query, and check every disagreement with the answer key:
 
@@ -41,11 +41,11 @@ Sentence-BERT, TBD|TBD|TBD
 
 > Q3 & Q4: Threshold selection and verification loop
 
-We are happy to provide these details. To choose the threshold, we labeled sampled back-translations by whether their SQL computes what the question asks, and 0.7 best separates faithful from unfaithful queries, as in the typical pair shown in Figure 3 of our main text. The human labels on 100 random questions in W2 & W3 further evaluate this choice. In the verification loop, the SQL LLM rewrites each rejected query, and questions that still fail are dropped, so **every retained question has passed the check**. We'll report the pass and drop rates in Section 4.5.
+We are happy to provide these details. To choose the threshold, we labeled sampled back-translations by whether their SQL computes what the question asks, and 0.7 best separates faithful from unfaithful queries, as in the typical pair of Figure 3. The human labels on 100 random questions in W2 & W3 further evaluate this choice. In the verification loop, the SQL LLM rewrites each rejected query, and questions that still fail are dropped, so **every retained question has passed the check**. We'll report the pass and drop rates in Section 4.5.
 
 > W4: Substantive findings
 
-Thank you for the close reading of Table 3 in our main text. Indeed, L3 does not consistently score below L2, so our claim in Section 4.2 should contrast atomic with composite questions, and we will revise it accordingly. Nevertheless, this contrast holds on every platform when we average Table 3 over all 17 LLMs:
+Thank you for the close reading of Table 3. Indeed, L3 does not consistently score below L2, so our claim in Section 4.2 should contrast atomic with composite questions, and we will revise it accordingly. Nevertheless, this contrast holds on every platform when we average Table 3 over all 17 LLMs:
 
 History, avg. of 17 LLMs|L1|L2|L3
 -|-|-|-
@@ -60,17 +60,17 @@ Avg. score|Weibo|Twitter|Reddit
 LLMs developed in China|55.9|59.2|48.8
 Other LLMs|72.7|73.4|69.9
 
-- **(Language) Knowing the language does not bring better reasoning.** Table 6 in our main text shows that models recognize Weibo almost perfectly from its Chinese text, yet models developed in China score no higher on Weibo than on Twitter. Reddit remains the hardest platform for both groups.
-- **(Platform-specific weaknesses) Each platform exposes a different failure.** Figure 4 in our main text already shows that numeric errors dominate on Twitter and relation errors on Weibo, while all three types appear evenly on Reddit, and these patterns persist as reasoning effort increases.
+- **(Language) Knowing the language does not bring better reasoning.** Table 6 shows that models recognize Weibo almost perfectly from its Chinese text, yet models developed in China score no higher on Weibo than on Twitter. Reddit remains the hardest platform for both groups.
+- **(Platform-specific weaknesses) Each platform exposes a different failure.** Figure 4 already reveals that numeric errors dominate on Twitter and relation errors on Weibo, while all three types appear evenly on Reddit, and these patterns persist as reasoning effort increases.
 
-Moreover, Sections 4.2 to 4.7 in our main text show that LLMs fail mainly at chaining steps and forecasting, partly draw on group identity, and do not reduce their errors with more reasoning effort.
+Moreover, our experiments already show that LLMs fail mainly at chaining steps and forecasting, partly draw on group identity, and do not reduce their errors with more reasoning effort.
 
 > W5: Querying tools for LLMs
 
 We appreciate this forward-looking suggestion. Indeed, an LLM that writes SQL could answer our history questions, since their ground truth is computed by SQL. However, in-context reasoning remains essential for WhoAct:
 
-- **(Future outcomes) No query can return what has not happened yet.** As Table 2 in our main text lists, over half of our tasks ask about interactions after the cutoff, which requires forecasting how users will act from their identities and behavior.
-- **(Reasoning about users) LLM-based social simulation and diffusion prediction rely on exactly this ability.** Agents read other users and their posts in context before deciding how to act [4], and diffusion models built on LLMs reason over user semantics directly [5]. A query tool would also compute identity effects on the model's behalf, hiding whether the model itself draws on identity, which Section 4.3 in our main text examines.
+- **(Future outcomes) No query can return what has not happened yet.** Over half of the tasks in Table 2 ask about interactions after the cutoff, which requires forecasting how users will act from their identities and behavior.
+- **(Reasoning about users) LLM-based social simulation and diffusion prediction rely on exactly this ability.** Agents read other users and their posts in context before deciding how to act [4], and diffusion models built on LLMs reason over user semantics directly [5]. A query tool would also compute identity effects on the model's behalf, hiding whether the model itself draws on identity, which Section 4.3 examines.
 
 Our relational database and verified queries directly support tool-using agents, and combining them with in-context reasoning is **a new direction that WhoAct opens to the community**.
 
