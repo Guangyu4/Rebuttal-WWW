@@ -1,17 +1,79 @@
-> W1. Unfortunately, besides the claims, the paper is generally poorly written. I had great difficulty following the paper. I had trouble understanding terms like "hatched users," "tasks," etc. I also had trouble following many of the numbers in the Experiments section. For example, Section 4 opens with "WhoAct contains 2,791 questions, with about 100 questions per task." I thought a "task" was a question, at least based on Table 2. So what is a "question" in this context? Many terms overlap, which makes it difficult to keep concepts straight.
+Thank you for the detailed review and for recognizing our comprehensive evaluation of 17 LLMs. Below we address your concerns one by one.
 
-> W2. It is unclear why the SQL queries need to be LLM-generated for each question. Table 2 defines 27 task templates. A small set of hand-written, tested queries applied to each cascade would seem to suffice. With a separate, bespoke SQL query generated for each task and each cascade, the benchmark's "answer key" is never validated. Furthermore, the back-translation task does not establish correctness, either. Embedding similarity only measures whether two questions are semantically similar; it does not indicate whether a query computes the quantity you want. BERT is also not trained for sentence-level similarity; alternatives such as Sentence-BERT would likely work better for this task.
+> W1 & Q1 & Q2: Terminology
 
-> W3. As the author(s) position WebAct as a resource, it is concerning that they wrote bespoke SQL queries without human verification or validation. Besides the manual inspection, which is not described in detail (see my question below), there does not appear to be any human validation or verification in the pipeline.
+We apologize for the overlapping terms, which made the paper hard to follow. WhoAct is organized in three levels, each built from the previous one:
 
-> W4. The paper presents essentially no substantive findings from this exercise. I understand the paper aims to study LLM behavior on this topic, but even then, the reported results seem thin. For example, for several LLMs, L3 actually scores higher than L2 or even L1, meaning the depth effect is not a general phenomenon. What did this exercise tell us about the three social media platforms? Were there substantive differences between the Chinese platform and the two primarily English-speaking platforms?
+- **Atomic questions** are the seven research problems A1–A7 distilled from prior studies.
+- **Tasks** are the 27 templates in Table 2. Each chains one to three atomic questions and asks about either historical mechanisms or future outcomes.
+- **Questions** are the 2,791 instances written by applying each task to a specific cascade, so each task yields about 100 questions. **Each question has its own SQL query**, since its users, time windows and cutoff differ.
 
-> W5. It is not clear to me whether social scientists would simply input a graph and ask an LLM to analyze it directly. Given that LLMs are now very strong coders, most social scientists would ask it to write a SQL query to answer a substantive question of interest. This may be out of scope for this paper as written, but another approach would be to design a query tool for the LLM, allowing it to run as many queries as needed and then submit a structured answer.
+Hatched users in Figure 1 join after the observation cutoff, so they appear only in the ground truth of future questions. An identity edge links two users who interacted within TBD before the root post. We'll unify these terms and define them all in Section 2.
 
-> Q1. For an edge E_i, how far back does it go?
+> W2 & W3: Validity of the answer key
 
-> Q2. Were queries generated per question or per task? Again, it is unclear to me what the difference was between a "question" and a "task."
+Thank you for this careful examination of our pipeline. Indeed, the 27 tasks could be answered by fixed queries, and embedding similarity alone cannot certify that a query is correct. However, each question applies its task with its own scope, such as candidate users, time windows and thresholds, and a query generated from the question itself stays tied to that wording. This design also lets WhoAct grow to new tasks without hand-writing queries. Back-translation then compares what is asked with what is computed, since the translation LLM sees only the SQL and explains it in natural language [1, 2].
 
-> Q3. It is described in the paper that the 0.7 level was picked using "manual inspection," but what did this manual inspection process look like? Section 4.5 is thin on these details.
+Following your suggestion, we now validate the answer key with **hand-written, tested reference queries**. Two annotators write one reference query per task and platform, run it with the scope of each question in a stratified sample of TBD questions, and check every disagreement with the answer key:
 
-> Q4. What were the rejection, retry, and drop statistics like for the verification loop?
+Platform|Questions|Answer key correct|Transcription correct
+-|-|-|-
+Weibo|TBD|TBD|TBD
+Twitter|TBD|TBD|TBD
+Reddit|TBD|TBD|TBD
+
+The annotators also label whether each back-translated query is faithful. Since BERT is not trained for sentence similarity, we compare it with Sentence-BERT [3] on these labels:
+
+Filter|Precision of accepted queries|Recall of faithful queries
+-|-|-
+BERT, 0.7|TBD|TBD
+Sentence-BERT, TBD|TBD|TBD
+
+[TBD: one sentence interpreting both tables.] We'll add this human verification to the paper and release the reference queries with WhoAct.
+
+[1] Explaining Structured Queries in Natural Language ICDE'10
+
+[2] SQL-to-Text Generation with Graph-to-Sequence Model EMNLP'18
+
+[3] Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks EMNLP'19
+
+> Q3 & Q4: Threshold selection and verification statistics
+
+For the threshold, we inspected TBD back-translated queries across all tasks and platforms, and labeled each by whether its SQL computes what the question asks. A threshold of 0.7 best separates the two groups, and Figure 3 shows one typical pair. In the verification loop, TBD% of queries pass at the first attempt and TBD% after rewriting, while the remaining TBD% of questions are dropped after TBD attempts. We'll report these details in Section 4.5.
+
+> W4: Substantive findings
+
+Thank you for the close reading of Table 3. Indeed, L3 does not consistently score below L2, so our claim in Section 4.2 should contrast atomic with composite questions, and we will revise it accordingly. Nevertheless, this contrast holds on every platform when averaged over all 17 LLMs:
+
+History, avg. of 17 LLMs|L1|L2|L3
+-|-|-|-
+Weibo|87.9|71.3|50.6
+Twitter|95.2|58.7|66.8
+Reddit|74.1|59.9|60.6
+
+L3 contains a single composition, in which each step narrows the scope of the next, so its score reflects this one task rather than a general trend. Across platforms, WhoAct further reveals **where knowing the platform helps and where it does not**:
+
+Avg. score|Weibo|Twitter|Reddit
+-|-|-|-
+LLMs developed in China|55.9|59.2|48.8
+Other LLMs|72.7|73.4|69.9
+
+- **(Language) Knowing the language does not bring better reasoning.** Models recognize Weibo almost perfectly from its Chinese text in Table 6, yet models developed in China score no higher on Weibo than on Twitter. Reddit remains the hardest platform for both groups.
+- **(Platform-specific weaknesses) Each platform exposes a different failure.** Numeric errors dominate on Twitter and relation errors on Weibo, while all three types appear evenly on Reddit, and these patterns persist as reasoning effort increases in Figure 4.
+
+Moreover, WhoAct shows that LLMs fail mainly at chaining steps and forecasting, partly draw on group identity, and do not reduce their errors with more reasoning effort.
+
+> W5: Querying tools for LLMs
+
+We appreciate this forward-looking suggestion. Indeed, an LLM that writes SQL could answer our history questions, since their ground truth is computed by SQL. However, in-context reasoning remains essential for WhoAct:
+
+- **(Future outcomes) No query can return what has not happened yet.** Over half of our tasks ask about interactions after the cutoff, which requires forecasting how users will act from their identities and behavior.
+- **(Reasoning about users) LLM-based social simulation and diffusion prediction rely on exactly this ability.** Agents read other users and their posts in context before deciding how to act [4], and diffusion models built on LLMs reason over user semantics directly [5]. A query tool would also compute identity effects on the model's behalf, hiding whether the model itself draws on identity in Section 4.3.
+
+Our relational database and verified queries directly support tool-using agents, and combining them with in-context reasoning is **a new direction that WhoAct opens to the community**.
+
+[4] Generative Agents: Interactive Simulacra of Human Behavior UIST'23
+
+[5] LLM-Driven Semantic ID for Information Diffusion Prediction WWW'26
+
+We kindly ask you to consider raising your score if your concerns are resolved.
