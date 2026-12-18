@@ -14,13 +14,11 @@ Hatched users in Figure 1 join after the observation cutoff, so they appear only
 
 Thank you for this careful examination of our pipeline. Indeed, the 27 tasks could be answered by fixed queries, and embedding similarity alone cannot certify that a query is correct. However, each question applies its task with its own scope, such as candidate users, time windows and thresholds, and a query generated from the question itself stays tied to that wording. This design also lets WhoAct grow to new tasks without hand-writing queries. Back-translation then compares what is asked with what is computed, since the translation LLM sees only the SQL and explains it in natural language [1, 2].
 
-Following your suggestion, we now validate the answer key against **reference queries written by hand**. Two annotators write and test one reference query per task and platform, run it with the scope of each question in a stratified sample of TBD questions, and check every disagreement with the answer key:
+Following your suggestion, we now validate the answer key against **reference queries written by hand**. Since checking every question by hand is costly, we randomly sample 100 questions. For each one, two annotators write and test a reference query, and check every disagreement with the answer key:
 
-Platform|Questions|Answer key correct|Transcription correct
--|-|-|-
-Weibo|TBD|TBD|TBD
-Twitter|TBD|TBD|TBD
-Reddit|TBD|TBD|TBD
+100 random questions|Answer key correct|Transcription correct
+-|-|-
+Share|TBD|TBD
 
 The annotators also label whether each back-translated query is faithful. Since BERT is not trained for sentence similarity, we compare it with Sentence-BERT [3] on these labels:
 
@@ -29,7 +27,7 @@ Filter|Precision of accepted queries|Recall of faithful queries
 BERT, 0.7|TBD|TBD
 Sentence-BERT, TBD|TBD|TBD
 
-[TBD: one sentence interpreting both tables.] We'll add this human verification to the paper and release the reference queries with WhoAct.
+[TBD: one sentence interpreting both tables.] We'll add this human verification to the paper and release these labels and reference queries with WhoAct.
 
 [1] Explaining Structured Queries in Natural Language ICDE'10
 
@@ -39,7 +37,7 @@ Sentence-BERT, TBD|TBD|TBD
 
 > Q3 & Q4: Threshold selection and verification loop
 
-We are happy to provide these details. To choose the threshold, we labeled sampled back-translations by whether their SQL computes what the question asks, and 0.7 best separates faithful from unfaithful queries, as in the typical pair of Figure 3. The human verification in W2 & W3 further evaluates this choice on a larger sample. In the verification loop, the SQL LLM rewrites each rejected query, and questions that still fail are dropped, so **every retained question has passed the check**. We'll report the pass and drop rates in Section 4.5.
+We are happy to provide these details. To choose the threshold, we labeled sampled back-translations by whether their SQL computes what the question asks, and 0.7 best separates faithful from unfaithful queries, as in the typical pair of Figure 3. The human labels on 100 random questions in W2 & W3 further evaluate this choice. In the verification loop, the SQL LLM rewrites each rejected query, and questions that still fail are dropped, so **every retained question has passed the check**. We'll report the pass and drop rates in Section 4.5.
 
 > W4: Substantive findings
 
