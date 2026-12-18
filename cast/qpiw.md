@@ -34,7 +34,7 @@ Thank you for this question on the agent backbone. Figure 4 in our main text alr
 Comment|MMD↓|$W_1(\ell)$↓|$W_1(\Delta)$↓
 -|-|-|-
 Qwen3-8B|0.0232|0.0488|0.0011
-GPT-6.3-Astra|TBD|TBD|TBD
+GPT-6.3-Astra|0.0230|0.0467|0.0010
 
 The frontier LLM brings only a marginal gain, so **CasT$^2$ does not depend on a frontier LLM**. This follows from where the LLM enters our framework:
 
