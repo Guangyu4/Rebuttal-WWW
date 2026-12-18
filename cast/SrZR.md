@@ -29,13 +29,15 @@ Moreover, switching among candidates at the same distance preserves every node's
 
 > W3: Content-based control of propagation structure
 
-We appreciate this close check of our conditioning analysis. Beyond Repost, the CTTP retrieval in Appendix A already tests on all three datasets whether each root text identifies its own generated cascade, where CasT$^2$ comes closest to real cascades. Indeed, the per-root correlations on Repost are modest. However, **root content genuinely steers the structure of each cascade**, and our small-scale simulation guides large trees without confounding shape with size:
+We appreciate this close check of our conditioning analysis. Beyond Repost, the CTTP retrieval in Appendix A already tests on all three datasets whether each root text identifies its own generated cascade, where CasT$^2$ comes closest to real cascades. Indeed, the per-root correlations on Repost are modest. However, **root content genuinely steers the structure of each cascade**, and our small-scale simulation effectively guides large trees:
 
 - **(Per-root control) Repost naturally compresses the rank correlations of depth and SV.** It consists mostly of shallow broadcasts within a narrow depth range, and each test cascade is only one noisy realization of its root [5]. Even so, shuffling root texts drops every correlation to near zero, and removing the condition clearly hurts the deeper Comment trees in Table 3.
-- **(Shape vs. size) A fixed small agent pool limits the effect of size on SV.** It bounds the simulated size within a narrow range, so $\mathrm{SV}_G$ and $\mathrm{SV}_L$ mainly reflect whether responses form direct replies or multi-hop chains.
-- **(Small to large) AdaLN learns a cross-scale mapping from small simulations to large cascades.** It translates this branching signature into full-scale insertion and deletion rates. In Figure 5, generated trees thus grow far beyond the agent pool, yet keep a flat broadcast for fake news and a deep chain for real news of similar size.
+- **(Shape vs. size) SV is not strictly independent of size, yet the two are at most weakly correlated in real cascades [6].** SV thus mainly carries branching shape, while the generator learns its remaining link to size from conditions computed on real training trees.
+- **(Small to large) Per-domain standardization aligns small simulations with the scale of real cascades.** With a fixed agent pool, simulated SV differs across roots only in how agents respond, and standardizing it within each domain maps this difference onto the real conditions from which AdaLN learns full-scale insertion and deletion rates. In Figure 5, generated trees thus grow far beyond the agent pool, yet keep a flat broadcast for fake news and a deep chain for real news of similar size.
 
 [5] Experimental Study of Inequality and Unpredictability in an Artificial Cultural Market Science'06
+
+[6] The Structural Virality of Online Diffusion Management Science'16
 
 > W4 & Q3: Controlled ablations and the role of the agent simulator
 
@@ -53,7 +55,7 @@ CasT$^2$|0.0089|0.0720|0.0002|0.0232|0.0488|0.0011|0.0304|0.1934|0.0043
 Even without any condition, our tree generator surpasses its flat-sequence counterpart EditTPP, and removing the depth-aware path degrades every metric. The simulation then improves every metric further, while both text-based variants fall far behind CasT$^2$. This gap reflects how **our agent society models explicit audience interactions** beyond the root text:
 
 - **(Multi-round dynamics) $\mathrm{SV}_G$ and $\mathrm{SV}_L$ emerge from intermediate replies across rounds.** A brief open question carries few structural cues in its own wording, and deep branches form only after an early reply takes a concrete stance that draws follow-up replies. By generating these early replies explicitly, the simulator captures branching signals that the root text alone cannot reveal.
-- **(Cost) This benefit comes at a modest cost, together with interpretable outputs.** A compact persona pool keeps the token cost per root low in Figure 4. Grounded in real user personas and Hawkes-excited exposure, the agents also produce inspectable micro-trees with actual replies, and swapping the persona bank adapts CasT$^2$ to new audiences without retraining the generator.
+- **(Cost) This benefit comes at a modest cost, together with interpretable outputs.** Since training conditions are computed from observed trees, the simulation runs only once per test root, and a compact persona pool keeps its token cost low in Figure 4. Grounded in real user personas and Hawkes-excited exposure, the agents also produce inspectable micro-trees with actual replies, and swapping the persona bank adapts CasT$^2$ to new audiences without retraining the generator.
 
 > W5: Cross-domain generalization
 
