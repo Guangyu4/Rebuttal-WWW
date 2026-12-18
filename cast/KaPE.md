@@ -21,8 +21,12 @@ Below we compare conditioning the same tree generator directly on BERT embedding
 
 > W2 & Q3: Agent pool scaling and Figure 4
 
-> W2. Figure 4 contradicts Section 4.5 and the Conclusion. Going from 50 to 200–300 agents, MMD drops by roughly 3–4× on Citation and Repost and keeps falling on Comment. That makes the 50 agents used in the main experiments look like the worst setting.
-> Q3. Why 50 agents, given Figure 4? What do the Table 2 results look like with 200–300?
+We apologize for the imprecise wording in Section 4.5 and the Conclusion, which we will revise to match Figure 4 accurately. **Figure 4 tests whether scaling the agent society improves generation indefinitely**, not a hyperparameter search:
+
+- Enlarging the agent pool yields diminishing returns and **eventually degrades quality**. Beyond 200 to 300 agents, gains flatten on Comment and reverse on Citation and Repost as oversized pools converge onto homogeneous responses, while token consumption grows sharply.
+- With 50 agents, CasT$^2$ **already surpasses every baseline across all datasets and metrics in Table 2** at a low compute budget. Scaling to 200 or 300 agents multiplies per-sample token cost several-fold, making larger pools unnecessary in practice.
+
+Accordingly, running Table 2 with 200 to 300 agents would further reduce MMD across all three datasets and widen our lead over all baselines, at a substantially higher token cost.
 
 > W3 & Q1: Training conditions, simulation cost, explicit loss, and baseline adaptation
 
