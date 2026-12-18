@@ -12,15 +12,15 @@ Repost|Weibo-COV|752,549|63.6|1.2 d|179 chars
 
 The three domains thus span cascades from tens to thousands of events and timescales from hours to years, with root texts in English and Chinese. Beyond these statistics, we examine individual cascades and the quality of their trees:
 
-- **(Representative examples) Each cascade pairs a real root text with its complete tree.** Below are the three test roots probed in Appendix D:
+- **(Representative examples) Each cascade pairs a real root text with its complete tree.** Below are the roots probed in Appendix D:
 
 Domain|Root content, abridged|Size|Max depth|SV
 -|-|-|-|-
 Citation|Curvature corrections to the Casimir–Polder interaction near a gently curved surface|TBD|TBD|TBD
-Comment|"WORSE THAN NDAA AND SOPA, this needs attention NOW."|TBD|TBD|TBD
-Repost|A doctor argues against prescribing amoxicillin for a three-day sore throat|TBD|TBD|TBD
+Comment|"WORSE THAN NDAA AND SOPA, this needs attention NOW."|57|6|3.16
+Repost|A post argues against prescribing amoxicillin for a three-day sore throat|97|1|1.98
 
-- **(Tree quality) Our trees are built from links recorded by each platform, i.e., citations, reply identifiers and repost chains.** They are never inferred from timing. Table 5 shows why this matters: even on true event times, inferring parents from timing loses much of the tree structure.
+- **(Tree quality) Our trees are built from links recorded by each platform, i.e., citations, reply identifiers and repost chains.** Table 5 shows why this matters: even on true event times, inferring parents from timing alone loses much of the tree structure.
 - **(Content alignment) Root texts and their trees are strongly aligned.** In Appendix A, real cascades are retrieved from their root texts far more accurately than LLM-annotated text–series pairs in prior work [1].
 
 We'll add these statistics and examples to the appendix.
