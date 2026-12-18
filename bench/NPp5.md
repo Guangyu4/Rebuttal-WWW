@@ -39,7 +39,7 @@ Share|TBD|TBD
 
 > W1 & Q3: Identity test with fixed user order
 
-Thank you for suggesting this cleaner design. Indeed, Struct. rescores the original answer instead of querying a model that sees only behavior edges, and the random walk follows both edge types, so shuffling identities could also reorder users. Following your suggestion, we hold the user order of the original walk fixed and score each model on the same historical identity questions under three inputs. The original input reuses the answers in Table 3, and only the other two are rerun. The original and shuffled inputs are scored against their own ground truth, while the masked input, which removes both identity edges and community labels, is scored against the original one:
+Thank you for suggesting this cleaner design. Indeed, Struct. rescores the original answer instead of querying a model that sees only behavior edges, and the random walk follows both edge types, so shuffling identities could also reorder users. Following your suggestion, we hold the user order of the original walk fixed and score each model on the same historical identity questions under three inputs. The original and shuffled inputs are scored against their own ground truth, while the masked input, which removes both identity edges and community labels, is scored against the original one:
 
 Avg. of three platforms|Original|Shuffled|Masked
 -|-|-|-

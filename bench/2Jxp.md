@@ -1,6 +1,6 @@
 Thank you for the detailed review and for recognizing our comprehensive evaluation of 17 LLMs. Below we address your concerns one by one.
 
-> W1 & Q1 & Q2: Terminology
+> W1 & Q2: Terminology
 
 We apologize for the overlapping terms, which made the paper hard to follow. WhoAct is organized in three levels, each built from the previous one:
 
@@ -8,7 +8,11 @@ We apologize for the overlapping terms, which made the paper hard to follow. Who
 - **Tasks** are the 27 templates in Table 2. Each chains one to three atomic questions and asks about either historical mechanisms or future outcomes.
 - **Questions** are the 2,791 instances written by applying each task to a specific cascade, so each task yields about 100 questions. **Each question has its own SQL query**, since its users, time windows and cutoff differ.
 
-Hatched users in Figure 1 join after the observation cutoff, so they appear only in the ground truth of future questions. An identity edge links two users who interacted within TBD before the root post. We'll unify these terms and define them all in Section 2.
+Hatched users in Figure 1 join after the observation cutoff, so they appear only in the ground truth of future questions. We'll unify these terms and define them all in Section 2.
+
+> Q1: Time range of identity edges
+
+Thank you for this question. An identity edge in $E_i$ links two participants who interacted with each other within TBD before the root post of the cascade. Since this window closes when the cascade begins, **identity edges never overlap with the reposts and replies in the cascade**. We'll state this window in Section 2.1.
 
 > W2 & W3: Validity of the answer key
 
