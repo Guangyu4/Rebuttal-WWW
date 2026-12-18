@@ -19,9 +19,8 @@ We apologize for omitting these construction details. Our pipeline assigns every
 
 - On Citation, we run breadth-first search from the root and **select the cited paper closest to the root** as the parent. Among cited papers at the same distance, we pick the earliest-published one, and if published on the same date, **the one cited first in the text**.
 - **Missing parents and truncated chains rarely occur due to how each corpus records links.** APS is an archival corpus without deleted papers, and search from the root only traverses intact in-corpus citations. Weibo embeds the forwarding chain in each repost even if an earlier post is deleted, while Pushshift Reddit keeps `[deleted]` comments with intact `id` and `parent_id` links, attaching only rare scraping gaps to the root.
-- **Different parent-selection rules would not change our conclusions.** Switching among cited papers at the same level does not change any node's depth in the tree. Even under a much stronger change where Appendix C randomly rewires 20% of parent links during training, CasT$^2$ still outperforms clean-data EditTPP because our depth-aware path settles the shallow structure near the root first.
 
-We'll add these details to the paper.
+Moreover, switching among same-level candidates preserves every node's depth, and CasT$^2$ remains robust even when 20% of parent links are randomly rewired in Appendix C. We'll add these details to the paper.
 
 > W3: Content-based control of propagation structure
 
