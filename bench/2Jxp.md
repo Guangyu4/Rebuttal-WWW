@@ -14,7 +14,7 @@ Hatched users in Figure 1 join after the observation cutoff, so they appear only
 
 Thank you for this careful examination of our pipeline. Indeed, the 27 tasks could be answered by fixed queries, and embedding similarity alone cannot certify that a query is correct. However, each question applies its task with its own scope, such as candidate users, time windows and thresholds, and a query generated from the question itself stays tied to that wording. This design also lets WhoAct grow to new tasks without hand-writing queries. Back-translation then compares what is asked with what is computed, since the translation LLM sees only the SQL and explains it in natural language [1, 2].
 
-Following your suggestion, we now validate the answer key with **hand-written, tested reference queries**. Two annotators write one reference query per task and platform, run it with the scope of each question in a stratified sample of TBD questions, and check every disagreement with the answer key:
+Following your suggestion, we now validate the answer key against **reference queries written by hand**. Two annotators write and test one reference query per task and platform, run it with the scope of each question in a stratified sample of TBD questions, and check every disagreement with the answer key:
 
 Platform|Questions|Answer key correct|Transcription correct
 -|-|-|-
