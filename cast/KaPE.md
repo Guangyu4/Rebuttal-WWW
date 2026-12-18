@@ -2,13 +2,13 @@ We appreciate your detailed feedback and constructive questions. Below we addres
 
 > W1 & Q2: Per-root content control and direct text-conditioning baselines
 
-Root content does steer individual cascades, and **simulating audience responses provides structural signals that direct text encoders and regressors miss**:
+Compressing root content into $\mathrm{SV}_G$ and $\mathrm{SV}_L$ is intentional, as **it filters out surface wording noise while preserving per-root structural control**:
 
-- The CTTP retrieval score in Appendix A directly tests whether each root text matches its own generated cascade tree. CasT$^2$ **achieves the highest accuracy on all three datasets**, reaching 86.7% to 94.2% of the real-cascade bound.
-- On Repost specifically, **shallow broadcast trees leave a narrow SV range**, and each observed cascade is only one stochastic realization [1], which compresses rank correlation for SV relative to size. Even so, shuffling root texts drops every correlation to zero.
-- More fundamentally, **global and local virality emerge from intermediate replies across rounds**. A brief open question offers few structural cues in its wording alone, and deep branches form only after early replies stake out stances that draw follow-ups. Explicit simulation captures these multi-round branching signals before our generator expands them into full cascades.
+- Dense text embeddings mix in surface phrasing unrelated to propagation shape and add noise during generation. Passing root text through $\mathrm{SV}_G$ and $\mathrm{SV}_L$ **distills text semantics into a compact structural signal** that aligns directly with tree topology.
+- Per-root alignment is directly verified by the CTTP retrieval score in Appendix A, where CasT$^2$ **achieves the highest accuracy across all three datasets**, reaching 86.7% to 94.2% of the real-cascade bound. On Repost specifically, shallow broadcasts leave a narrow SV range and each observed cascade is a single noisy realization [1], which compresses rank correlation for SV relative to size, yet shuffling root texts drops every correlation to zero.
+- Obtaining $\mathrm{SV}_G$ and $\mathrm{SV}_L$ through simulation also **outperforms predicting them directly from root text**. Both indicators emerge from intermediate replies across rounds: a brief open question carries few structural cues in its wording alone, and deep branches form only after early replies take stances that draw follow-ups.
 
-Below we compare conditioning our same tree generator on direct BERT embeddings and on $\mathrm{SV}_G, \mathrm{SV}_L$ regressed from root text across all three datasets:
+Below we compare conditioning the same tree generator directly on BERT embeddings and on $\mathrm{SV}_G, \mathrm{SV}_L$ regressed from root text across all three datasets:
 
 |Variant|Cite MMD↓|Cite $W_1(\ell)$↓|Cite $W_1(\Delta)$↓|Comm MMD↓|Comm $W_1(\ell)$↓|Comm $W_1(\Delta)$↓|Repo MMD↓|Repo $W_1(\ell)$↓|Repo $W_1(\Delta)$↓|
 |-|-|-|-|-|-|-|-|-|-|
