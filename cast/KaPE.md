@@ -11,6 +11,7 @@ Root content does steer individual cascades, and **simulating audience responses
 Below we compare conditioning our same tree generator on direct BERT embeddings and on $\mathrm{SV}_G, \mathrm{SV}_L$ regressed from root text across all three datasets:
 
 |Variant|Cite MMD↓|Cite $W_1(\ell)$↓|Cite $W_1(\Delta)$↓|Comm MMD↓|Comm $W_1(\ell)$↓|Comm $W_1(\Delta)$↓|Repo MMD↓|Repo $W_1(\ell)$↓|Repo $W_1(\Delta)$↓|
+
 |-|-|-|-|-|-|-|-|-|
 |w/o Condition|0.0180|0.0854|0.0005|0.0629|0.2837|0.0101|0.0377|0.2877|0.0089|
 |w/ Text Emb.|0.0226|0.2267|0.0014|0.0559|0.1562|0.0120|0.0873|0.5631|0.0275|
