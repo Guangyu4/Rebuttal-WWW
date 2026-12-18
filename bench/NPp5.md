@@ -2,7 +2,7 @@ Thank you for the thorough review and the concrete suggestions on our evaluation
 
 > W1 & Q1: Model comparability and precision
 
-Thank you for this careful look at model comparability. Indeed, Table 3 groups models only by access to their weights, and our claim on model size in Section 4.2 should rest on documented sizes, and we will revise it accordingly. Nevertheless, **our main findings compare question categories and levels within each model**, so they do not rely on matching models. All models run at temperature 0 with low reasoning effort whenever allowed, and the open-weight models document their sizes:
+Thank you for this careful look at model comparability. Indeed, Table 3 groups models only by access to their weights, and our claim on model size in Section 4.2 should rest on documented sizes, and we will revise it accordingly. Nevertheless, **our main findings compare question categories and levels within each model**, so they do not rely on matching models. As Section 4.1 in our main text states, all models run at temperature 0 with low reasoning effort whenever allowed, and the open-weight models document their sizes:
 
 Open-weight model|Total params|Active params|Output tokens per question|Avg
 -|-|-|-|-
@@ -26,9 +26,9 @@ The two Qwen models are thus **statistically tied**, and we'll report such inter
 
 > W1 & Q2: Validity of the answer key
 
-We appreciate this close check of our pipeline. Indeed, one LLM builds WhoAct and transcribes the answers, and a similarity threshold alone leaves the error rate among retained questions unknown. However, **every ground truth is computed by executing SQL**, so the LLM never judges an answer itself. GPT-6.1 Sol also ranks only in the middle of the 17 LLMs in Table 3, showing no sign of favoring its own questions. Following your suggestion, we further examine the retained questions:
+We appreciate this close check of our pipeline. Indeed, one LLM builds WhoAct and transcribes the answers, and a similarity threshold alone leaves the error rate among retained questions unknown. However, **every ground truth is computed by executing SQL**, so the LLM never judges an answer itself. Table 3 in our main text also shows that GPT-6.1 Sol ranks only in the middle of the 17 LLMs, with no sign of favoring its own questions. Following your suggestion, we further examine the retained questions:
 
-- **(Corner cases) Ties and repeated posters are handled by the scoring rules.** Indeed, the query in Figure 3 returns nobody when every non-root user is a leaf. [TBD: We scanned all retained questions of this task, and this case arises in none of them.] A user posting repeatedly remains one node holding all its posts, so descendants are counted over users, and NDCG gives tied users the same gain.
+- **(Corner cases) Ties and repeated posters are handled by the scoring rules.** Indeed, the query in Figure 3 of our main text returns nobody when every non-root user is a leaf. [TBD: We scanned all retained questions of this task, and this case arises in none of them.] A user posting repeatedly remains one node holding all its posts, so descendants are counted over users. As Section 3.4 in our main text defines, NDCG gives tied users the same gain.
 - **(Error rate) Human verification confirms the answer key and the transcription.** Since checking every question by hand is costly, we randomly sample 100 retained questions. Two annotators verify each answer key against a reference query written by hand, together with the reader's transcription:
 
 100 random questions|Answer key correct|Transcription correct

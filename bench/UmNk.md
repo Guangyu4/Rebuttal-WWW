@@ -2,7 +2,7 @@ Thank you for recognizing the contribution of a new benchmark and for the constr
 
 > W1: Reliability of the back-translation check
 
-Thank you for raising this question. Indeed, cosine similarity alone cannot prove that a query computes what the question asks. However, **similarity only filters the queries, while the answer itself always comes from executing SQL**. Back-translation exposes a query that asks something else, since the translation LLM sees only the SQL and explains it in natural language [1], and Figure 3 shows such a case. To measure how reliable this filter is, we randomly sample 100 retained questions, and two annotators verify each answer key against a reference query written by hand:
+Thank you for raising this question. Indeed, cosine similarity alone cannot prove that a query computes what the question asks. However, **similarity only filters the queries, while the answer itself always comes from executing SQL**. Back-translation exposes a query that asks something else, since the translation LLM sees only the SQL and explains it in natural language [1], and Figure 3 in our main text already shows such a case. To measure how reliable this filter is, we randomly sample 100 retained questions, and two annotators verify each answer key against a reference query written by hand:
 
 100 random questions|Answer key correct|Transcription correct
 -|-|-
@@ -17,9 +17,9 @@ Share|TBD|TBD
 We appreciate this forward-looking suggestion. Indeed, real social graphs can exceed the context window, and agents with SQL or graph tools would read them more precisely. However, **WhoAct evaluates what tools cannot replace**:
 
 - **(Future outcomes) No tool returns what has not happened yet.** Over half of our tasks ask about interactions after the cutoff. Tools can retrieve the past, yet forecasting how users will act still requires reasoning over their identities and behavior.
-- **(Reasoning about users) LLM-based social simulation and diffusion prediction rely on exactly this ability.** Agents read other users and their posts in context before deciding how to act [2], and diffusion models built on LLMs reason over user semantics directly [3]. Even with tools, graph agents remain weakest on open-ended questions [4].
+- **(Reasoning about users) LLM-based social simulation and diffusion prediction rely on exactly this ability.** Agents read other users and their posts in context before deciding how to act [2], and diffusion models built on LLMs reason over user semantics directly [3]. Even with tools, graph agents remain weakest on open-ended questions [4], as our related work already discusses.
 
-Our cascades are also far smaller than whole platforms, and the largest instance contains 5,411 users, which fits the context windows of all evaluated models. Our relational database and verified queries directly support tool-using agents, and combining tools with in-context reasoning is **a new direction that WhoAct opens to the community**.
+Our cascades are also far smaller than whole platforms. As Table 1 in our main text reports, the largest instance contains 5,411 users, which fits the context windows of all evaluated models. Our relational database and verified queries directly support tool-using agents, and combining tools with in-context reasoning is **a new direction that WhoAct opens to the community**.
 
 [2] Generative Agents: Interactive Simulacra of Human Behavior UIST'23
 
@@ -29,16 +29,16 @@ Our cascades are also far smaller than whole platforms, and the largest instance
 
 > W3: Usefulness of the benchmark
 
-Thank you for this candid question. Indeed, WhoAct does not aim to measure general reasoning. However, its focus reflects **a central question of Web research**, namely who users identify with and how they act. As Table 1 shows, research on group identity and on information cascades increasingly draws on each other, and LLMs now drive both lines:
+Thank you for this candid question. Indeed, WhoAct does not aim to measure general reasoning. However, its focus reflects **a central question of Web research**, namely who users identify with and how they act. As Table 1 in our main text shows, research on group identity and on information cascades increasingly draws on each other, and LLMs now drive both lines:
 
 - **(Real applications) Many Web applications depend on reasoning about users in cascades.** LLM-based diffusion prediction [3] and social simulation [5] require exactly this ability, and WhoAct is the first benchmark to evaluate it on real cascades.
-- **(Unique insight) WhoAct reveals what general benchmarks cannot.** Newer or larger models do not consistently perform better, and more reasoning effort does not reduce errors on social graphs. The identity test further shows how much LLMs draw on group identity.
+- **(Unique insight) WhoAct reveals what general benchmarks cannot.** Our main text already shows that newer or larger models do not consistently perform better in Section 4.2, and that more reasoning effort does not reduce errors on social graphs in Section 4.7. The identity test in Section 4.3 further shows how much LLMs draw on group identity.
 
 [5] OASIS: Open Agent Social Interaction Simulations with One Million Agents arXiv'24
 
 > W4: Details of the perturbations
 
-We apologize for omitting these details. We randomly sample 300 questions and perturb the answers of GPT-6.1 Sol in four ways, each at strengths of 5%, 10%, 15%, 25% and 50%:
+We apologize for omitting these details. As Section 4.4 in our main text describes, we randomly sample 300 questions and perturb the answers of GPT-6.1 Sol in the four ways of Table 5, each at strengths of 5%, 10%, 15%, 25% and 50%:
 
 - **Drop entities** removes the given share of entities from the answer.
 - **Shuffle order** randomly swaps the given share of positions in a ranking.
@@ -54,4 +54,4 @@ Thank you for this helpful suggestion. Indeed, WhoAct is not a text-to-SQL bench
 - **(Construction) Three LLMs build the benchmark offline.** The question LLM writes each question, the SQL LLM computes its answer, and the translation LLM checks the query.
 - **(Evaluation) Two LLMs take part in testing.** The evaluated LLM answers each question in free text, and the reader LLM transcribes the answer into fields for exact scoring.
 
-We'll name the five roles in Figure 1, separate the two stages in the Introduction, and move the reader LLM to Section 3.
+Figure 1 and Section 3 in our main text describe the construction stage, while Section 4.1 introduces the reader LLM. We'll name the five roles in Figure 1, separate the two stages in the Introduction, and move the reader LLM to Section 3.
