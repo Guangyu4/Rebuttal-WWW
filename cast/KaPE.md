@@ -28,16 +28,19 @@ We apologize for the imprecise wording in Section 4.5 and the Conclusion, which 
 
 Accordingly, running Table 2 with 200 to 300 agents would further reduce MMD across all three datasets and widen our lead over all baselines, at a substantially higher token cost.
 
-> W3 & Q1: Training conditions, simulation cost, explicit loss, and baseline adaptation
+> W3 & Q1: Training conditions and simulation cost
 
-Thank you for pointing out these missing implementation details. Below we clarify each design choice and its rationale:
+Thank you for pointing out these missing details:
 
-- During training, $\mathrm{SV}_G$ and $\mathrm{SV}_L$ are **computed directly from observed training trees**, while agent simulation runs only at inference time. Computing training conditions from observed trees avoids redundant LLM simulation over 1.15M training roots when ground-truth trees are already available. Structural virality characterizes branching shape largely independent of tree size [2], as a broadcast star remains near 2 regardless of node count, and per-domain standardization aligns simulated test conditions with the training scale.
-- Restricting simulation to unseen test roots with 50 agents on local Qwen3-8B **keeps overall simulation cost practical**. As shown in Figure 4, each simulated test root uses roughly 0.06M tokens on Comment, 0.15M on Repost, and 0.7M on Citation, reserving LLM reasoning for compact structural estimation while our lightweight flow generator synthesizes full-scale cascades.
-- The explicit training objective is $\mathcal{L} = -\mathcal{L}_{\mathrm{edit}} + \alpha_p \mathcal{L}_{\mathrm{pen}} + \mathcal{L}_{\mathrm{aux}}$, where $\mathcal{L}_{\mathrm{edit}} = \sum_{i:\,z_1^{(i)} \neq z_s^{(i)}} w(s, d_i)[\mathbf{1}[z_1^{(i)}=\epsilon]\log\lambda_i^{\mathrm{del}} + \mathbf{1}[z_s^{(i)}=\epsilon](\log\lambda_i^{\mathrm{ins}} + \log q_{i, b_i})]$ with $w(s, d) = \partial_s \kappa(s, d) / (1 - \kappa(s, d))$, $\mathcal{L}_{\mathrm{pen}} = \sum_i (\lambda_i^{\mathrm{ins}} + \lambda_i^{\mathrm{del}})$, and $\mathcal{L}_{\mathrm{aux}}$ sums depth cross-entropy, parent-time MSE, and sibling-versus-child binary cross-entropy. Weighting edits by $w(s, d)$ **aligns supervision with the conditional rate of our depth-aware path**, while $\mathcal{L}_{\mathrm{pen}}$ curbs excessive edits and $\mathcal{L}_{\mathrm{aux}}$ stabilizes tree-attribute predictions.
-- For cascade prediction baselines CasCN, CasFlow, CTCP, CasDO, and CasFT, we **replace each early-subgraph encoder with a linear projection of the root BERT CLS embedding** to initialize the hidden state, preserve each model's core temporal module, and replace the scalar count head with an autoregressive decoder predicting inter-event times and stop probabilities under MSE plus binary cross-entropy. Because no early cascade observations exist at test time in our task, this minimal adaptation ensures identical root-text inputs while keeping each baseline's core dynamics intact.
+- Training conditions are **computed directly from observed training trees**, avoiding unnecessary LLM calls over 1.15M roots whose trees are already known. Because structural virality captures branching shape largely independent of size [2], per-domain standardization aligns simulated inference conditions with the training scale.
+- Simulation runs only on unseen test roots with 50 agents on local Qwen3-8B, **keeping compute cost practical**: roughly 0.06M tokens per root on Comment, 0.15M on Repost, and 0.7M on Citation in Figure 4.
 
-We'll add these equations and implementation details to the paper.
+> W3: Explicit loss and baseline adaptation
+
+- The training objective is $\mathcal{L} = -\mathcal{L}_{\mathrm{edit}} + \alpha_p \mathcal{L}_{\mathrm{pen}} + \mathcal{L}_{\mathrm{aux}}$, with $\mathcal{L}_{\mathrm{edit}} = \sum_{i:\,z_1^{(i)} \neq z_s^{(i)}} w(s, d_i)[\mathbf{1}[z_1^{(i)}=\epsilon]\log\lambda_i^{\mathrm{del}} + \mathbf{1}[z_s^{(i)}=\epsilon](\log\lambda_i^{\mathrm{ins}} + \log q_{i, b_i})]$, $w(s, d) = \partial_s \kappa(s, d) / (1 - \kappa(s, d))$, and $\mathcal{L}_{\mathrm{pen}} = \sum_i (\lambda_i^{\mathrm{ins}} + \lambda_i^{\mathrm{del}})$. Here $w(s, d)$ **matches the depth-aware path's edit rate**, $\mathcal{L}_{\mathrm{pen}}$ limits excessive edits, and $\mathcal{L}_{\mathrm{aux}}$ supervises depth, parent time, and insertion type via cross-entropy, MSE, and binary cross-entropy.
+- For CasCN, CasFlow, CTCP, CasDO, and CasFT, we **replace each early-subgraph encoder with a linear-projected root BERT CLS embedding** and decode inter-event times plus a stop probability autoregressively under MSE and binary cross-entropy. Because no early observations exist at test time, this gives all baselines the same root-text input while keeping their core temporal modules intact.
+
+We'll add these details and equations to the paper.
 
 [2] The Structural Virality of Online Diffusion Management Science'16
 
