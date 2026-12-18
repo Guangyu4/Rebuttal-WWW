@@ -39,15 +39,7 @@ Sentence-BERT, TBD|TBD|TBD
 
 > Q3 & Q4: Threshold selection and verification loop
 
-We are happy to provide these details. To choose the threshold, we labeled sampled back-translations by whether their SQL computes what the question asks, and chose the value that best separates faithful from unfaithful queries, as in the typical pair of Figure 3. The human labels in W2 & W3 further evaluate this choice on a larger sample. In the verification loop, the SQL LLM rewrites each rejected query, and a question is dropped if it still fails after repeated rewrites:
-
-Outcome|Share of questions
--|-
-Passed at first attempt|TBD
-Passed after rewriting|TBD
-Dropped|TBD
-
-We'll add these details to Section 4.5.
+We are happy to provide these details. To choose the threshold, we labeled sampled back-translations by whether their SQL computes what the question asks, and 0.7 best separates faithful from unfaithful queries, as in the typical pair of Figure 3. The human verification in W2 & W3 further evaluates this choice on a larger sample. In the verification loop, the SQL LLM rewrites each rejected query, and questions that still fail are dropped, so **every retained question has passed the check**. We'll report the pass and drop rates in Section 4.5.
 
 > W4: Substantive findings
 
