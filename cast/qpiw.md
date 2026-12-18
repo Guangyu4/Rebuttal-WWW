@@ -4,19 +4,19 @@ Thank you for your positive assessment and for recognizing both our framework an
 
 Thank you for recognizing CasT$^2$-1.4M as a major contribution. Our main text mainly compares it with existing datasets in Table 1. However, its three domains also differ markedly from one another, since each follows its own propagation mechanism:
 
-Domain|Corpus|Cascades|Mean size|Median window|Mean root length
--|-|-|-|-|-
-Citation|APS|229,610|2,957|4,006 d|889 chars
-Comment|Pushshift Reddit|456,602|30.2|22.6 h|391 chars
-Repost|Weibo-COV|752,549|63.6|1.2 d|179 chars
+Domain|Corpus|Cascades|Mean size|Mean max depth|Mean SV|Median window|Mean root length
+-|-|-|-|-|-|-|-
+Citation|APS|229,610|2,957|5.93|6.70|4,006 d|889 chars
+Comment|Pushshift Reddit|456,602|30.2|4.35|3.00|22.6 h|391 chars
+Repost|Weibo-COV|752,549|63.6|2.24|2.10|1.2 d|179 chars
 
-The three domains thus span cascades from tens to thousands of events and timescales from hours to years, with root texts in English and Chinese. Beyond these statistics, we examine individual cascades and the quality of their trees:
+The three domains thus span cascades from tens to thousands of events, from shallow repost broadcasts to deep citation trees, and from hours to years, with root texts in English and Chinese. Beyond these statistics, we examine individual cascades and the quality of their trees:
 
-- **(Representative examples) Each cascade pairs a real root text with its complete tree.** Below are the roots probed in Appendix D:
+- **(Representative examples) Appendix D already presents a representative root text from each domain.** Each cascade pairs such a real root text with its complete tree, as below:
 
 Domain|Root content, abridged|Size|Max depth|SV
 -|-|-|-|-
-Citation|Curvature corrections to the Casimir–Polder interaction near a gently curved surface|TBD|TBD|TBD
+Citation|Curvature corrections to the Casimir–Polder interaction near a gently curved surface|5,000|9|11.22
 Comment|"WORSE THAN NDAA AND SOPA, this needs attention NOW."|57|6|3.16
 Repost|A post argues against prescribing amoxicillin for a three-day sore throat|97|1|1.98
 
