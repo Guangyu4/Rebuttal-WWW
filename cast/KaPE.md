@@ -15,7 +15,7 @@ CasT²|0.0089|0.0720|0.0002|0.0232|0.0488|0.0011|0.0304|0.1934|0.0043
 
 Both variants fall far behind CasT², and even trail w/o Condition on Citation and Repost. This gap reflects what root content offers and how it has to be encoded:
 
-- **(Role of root content) Our conditioning is the first to make root content an effective driver of tree structure.** How far content governs propagation has long been debated, as studies at scale report that content features add little beside structural and temporal ones [2], while others attribute virality to the content itself [3]. CasT² stands with the second line and generates whole propagation trees from the root text alone.
+- **(Role of root content) Our simulate-then-generate paradigm is the way to make root content an effective driver of tree structure.** How far content governs propagation has long been debated: studies at scale find that content features add little beside structural and temporal ones [2], while others attribute virality to content itself [3]. CasT² stands with the second line and generates whole propagation trees from the root text alone.
 - **(Compact condition) Dense text embeddings mix in surface phrasing unrelated to propagation shape.** $\mathrm{SV}_G$ and $\mathrm{SV}_L$ instead distill the root text into a structural signal aligned with tree topology.
 - **(Multi-round dynamics) Both indicators emerge from intermediate replies across rounds.** A brief open question carries few structural cues in its wording alone, and deep branches form only after early replies take stances that draw follow-ups. A text model cannot foresee these replies, while our simulation generates them explicitly.
 
