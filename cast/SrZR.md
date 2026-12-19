@@ -21,7 +21,7 @@ Our construction guarantees a unique parent for every non-root node.
 - The initial APS release [3] **already maps each reference to its cited paper**, and breadth-first search selects the cited paper closest to the root, breaking ties by publication date and then by reference order. Weibo and Reddit give parents directly through repost chains and reply IDs.
 - All three datasets are archival, and **cascades with missing root content were filtered out before our preprocessing**. Weibo and Pushshift retain forwarding chains and reply links even after deletion, and rare gaps arise only in Reddit scraping, where affected nodes attach to the root.
 
-Randomly rewiring 20% of parent links moreover **leaves our conclusions unchanged (Appx. C)**. We'll add these details to the paper.
+Randomly rewiring 20% of parent links moreover **leaves our conclusions unchanged (Appx. C)**. 
 
 [3] APS Data Sets for Research
 
@@ -30,7 +30,7 @@ Randomly rewiring 20% of parent links moreover **leaves our conclusions unchange
 How far content governs propagation has long been debated: studies at scale find that content features add little beside structural and temporal ones [4], while others attribute virality to content itself [5]. CasT² stands with the second line, and its simulate-then-generate paradigm is **the way to make root content an effective driver of whole propagation trees**:
 
 - **(Per-root alignment)** Appx. A tests whether each root text retrieves its own generated cascade, where CasT² comes closest to the real-cascade bound on all three datasets, and shuffling root texts drops every correlation in Table 7 to near zero. The modest values on Repost reflect the narrow depth range of shallow broadcasts and a single realization per root.
-- **(Small to large)** We standardize SV within each domain, so the generator reads where each root ranks rather than the absolute scale of the simulation. SV correlates only weakly with size [6] and mainly carries branching shape, while the cascades in Figure 5 reach over a hundred events and still follow their root content.
+- **(Small to large)** We standardize SV within each domain, so the generator reads where each root ranks. SV correlates only weakly with size [6] and mainly carries branching shape, while the cascades in Figure 5 reach over a hundred events and still follow their root content.
 
 [4] Can Cascades Be Predicted? WWW'14
 
