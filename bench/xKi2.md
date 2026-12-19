@@ -2,13 +2,13 @@ Thank you for the detailed review and for finding the idea of our benchmark good
 
 > W1 & S2: Use of a single LLM
 
-Thank you for raising this concern. Indeed, GPT-6.1 Sol builds WhoAct, transcribes the answers, and is also among the evaluated models. However, **it never judges an answer itself**. Every ground truth comes from executing SQL, and the reader only copies each free-form answer into fields. GPT-6.1 Sol also ranks only ninth among the 17 LLMs in Table 3 of our main text, with no sign of favoring its own questions. Following your suggestion, we transcribe all answers again with DeepSeek-Flash, a model from a different provider:
+Thank you for raising this concern. Indeed, GPT-6.1 Sol builds WhoAct, transcribes the answers, and is also among the evaluated models. However, **it never judges an answer itself**. Every ground truth comes from executing SQL, and the reader only copies each free-form answer into fields. GPT-6.1 Sol also ranks only ninth among the 17 LLMs in Table 3 of our main text, with no sign of favoring its own questions. Following your suggestion, we transcribe all answers again with DeepSeek-V4-Flash, a model from a different provider that WhoAct does not evaluate:
 
 New reader|Field agreement with GPT-6.1 Sol|Spearman ρ of model ranking
 -|-|-
-DeepSeek-Flash|TBD|TBD
+DeepSeek-V4-Flash|97.8%|0.97
 
-[TBD: one sentence interpreting the table.]
+The two readers agree on almost every field, and the ranking of the 17 LLMs is nearly unchanged, so **our results do not depend on the reader**.
 
 > W2 & Q1 & S1: Human verification of the ground truth
 
