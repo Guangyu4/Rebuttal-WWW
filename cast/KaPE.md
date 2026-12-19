@@ -2,7 +2,7 @@ We appreciate your detailed feedback and constructive questions. Below we addres
 
 > W1 & Q2: Per-root control and direct text conditioning
 
-Indeed, Table 2 compares cascades only at the distribution level, so its metrics stay unchanged when conditions are shuffled across roots. However, Appx. A and B are designed precisely to test per-root alignment. The CTTP retrieval in Appx. A checks whether each root text identifies its own generated cascade among distractors, and **CasT² comes closest to the real-cascade bound on all three datasets**. In Appx. B, every correlation drops to near zero once shuffled conditions break this pairing. The modest absolute values on Repost come from shallow broadcasts within a narrow depth range and a single noisy realization per root [1].
+Indeed, Table 2 compares cascades only at the distribution level, so its metrics stay unchanged when conditions are shuffled across roots. However, Appx. A tests whether each root text retrieves its own generated cascade, where **CasT² comes closest to the real-cascade bound on all three datasets**, and shuffling root texts drops every correlation in Table 7 to near zero. The modest values on Repost reflect the narrow depth range of shallow broadcasts and a single realization per root [1].
 
 Following your suggestion, we condition the same tree generator directly on BERT embeddings of the root text (w/ Text Emb.) or on $\mathrm{SV}_G$ and $\mathrm{SV}_L$ regressed from it (w/ Predicted SV):
 
