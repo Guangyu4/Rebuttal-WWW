@@ -6,15 +6,14 @@ Thank you for this careful look at model comparability. Indeed, Table 3 groups m
 
 Open-weight model|Total params|Active params|Output tokens per question|Avg
 -|-|-|-|-
-DeepSeek-V4-Pro|1.6T|49B|TBD|60.35
-DeepSeek-V4.1-Flash|552B|16B\*|TBD|68.20
-GLM-5.3|744B|40B|TBD|59.93
-GLM-5.2|744B|40B|TBD|32.55
-Kimi-K3|2.8T|104B|TBD|18.95
+DeepSeek-V4-Pro|1.6T|49B|12.4K|60.35
+DeepSeek-V4.1-Flash|552B|16B\*|5.3K|68.20
+GLM-5.3|744B|40B|8.1K|59.93
+Kimi-K3|2.8T|104B|5.9K|18.95
 
 \*8B during prefill.
 
-Even among documented sizes, **size does not decide performance**. DeepSeek-V4.1-Flash outperforms the larger V4-Pro, and GLM-5.3 and GLM-5.2 share the same base model yet differ widely. We'll split Table 3 into panels with documented and undisclosed specifications. For precision, we recompute the Avg of Table 3 in a bootstrap that resamples whole cascades, so that questions from the same cascade stay together:
+Even among documented sizes, **size does not decide performance**. DeepSeek-V4.1-Flash outperforms the larger V4-Pro at less than half its output length, while the far larger Kimi-K3 trails both. We'll split Table 3 into panels with documented and undisclosed specifications. For precision, we recompute the Avg of Table 3 in a bootstrap that resamples whole cascades, so that questions from the same cascade stay together:
 
 Qwen3.8|Avg|95% CI
 -|-|-
