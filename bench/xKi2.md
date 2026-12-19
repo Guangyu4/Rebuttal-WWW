@@ -46,9 +46,9 @@ Thank you for the close reading of Table 3. Indeed, L3 often scores above L2 or 
 History, avg. of 17 LLMs|L1|L2|L3
 -|-|-|-
 Score|85.7|63.3|59.3
-95% CI|TBD|TBD|TBD
+95% CI|[81.1, 89.6]|[57.1, 69.0]|[52.5, 66.4]
 
-L3 contains a single composition, in which each step narrows the scope of the next, so its final answer covers only a few entities. Its score therefore reflects this one task rather than a general trend, and a model that handles it well can score perfectly. We'll report such intervals for every cell of Table 3.
+**The interval of L1 lies entirely above those of L2 and L3**, while the two composite levels overlap. L3 contains a single composition, in which each step narrows the scope of the next, so its final answer covers only a few entities. Its score therefore reflects this one task rather than a general trend, and a model that handles it well can score perfectly. We'll report such intervals for every cell of Table 3.
 
 > W5 & Q2 & S3: Non-LLM baselines for future tasks
 

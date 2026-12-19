@@ -18,9 +18,9 @@ Even among documented sizes, **size does not decide performance**. DeepSeek-V4.1
 
 Qwen3.8|Avg|95% CI
 -|-|-
-Max|62.66|TBD
-Flash|62.68|TBD
-Flash − Max|0.02|TBD
+Max|62.66|[58.72, 66.42]
+Flash|62.68|[58.91, 66.55]
+Flash − Max|0.02|[−3.55, 4.05]
 
 The two Qwen models are thus **statistically tied**, and we'll report such intervals for all models.
 
