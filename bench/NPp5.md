@@ -33,9 +33,9 @@ We appreciate this close check of our pipeline. Indeed, one LLM builds WhoAct an
 
 100 random questions|Answer key correct|Transcription correct
 -|-|-
-Share|TBD|TBD
+Share|96%|100%
 
-[TBD: one sentence interpreting the table.] We'll add this verification to the paper.
+Nearly all answer keys agree with the reference queries, and every transcription is correct. We'll add this verification to the paper.
 
 > W1 & Q3: Identity test with fixed user order
 

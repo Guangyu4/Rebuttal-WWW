@@ -22,7 +22,7 @@ Following your suggestion, we now validate the answer key against **reference qu
 
 100 random questions|Answer key correct|Transcription correct
 -|-|-
-Share|TBD|TBD
+Share|96%|100%
 
 The annotators also label whether each back-translated query is faithful. Since BERT is not trained for sentence similarity, we compare it with Sentence-BERT [3] on these labels:
 

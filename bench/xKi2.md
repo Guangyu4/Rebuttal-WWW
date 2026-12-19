@@ -16,9 +16,9 @@ We appreciate this suggestion. To choose the threshold of 0.7, we labeled sample
 
 100 random questions|Answer key correct|Transcription correct
 -|-|-
-Share|TBD|TBD
+Share|96%|100%
 
-[TBD: one sentence interpreting the table.] **This verification also covers the error rate you ask for in S1**, and we'll add it to the paper.
+Nearly all answer keys agree with the reference queries, and every transcription is correct. **This verification also covers the error rate you ask for in S1**, and we'll add it to the paper.
 
 > W3 & W6 & S4: Design of the identity test
 

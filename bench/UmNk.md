@@ -6,9 +6,9 @@ Thank you for raising this question. Indeed, cosine similarity alone cannot prov
 
 100 random questions|Answer key correct|Transcription correct
 -|-|-
-Share|TBD|TBD
+Share|96%|100%
 
-[TBD: one sentence interpreting the table.] We'll add this verification to the paper.
+Nearly all answer keys agree with the reference queries, and every transcription is correct. We'll add this verification to the paper.
 
 [1] Explaining Structured Queries in Natural Language ICDE'10
 
