@@ -40,7 +40,7 @@ How far content governs propagation has long been debated: studies at scale find
 
 > W4 & Q3: Controlled ablations and the role of the agent simulator
 
-We first **isolate the probability path**: w/o Depth Path replaces the depth-aware schedule with a uniform κ(s,d)=s, unlike the DDPM variant:
+Every variant below shares the same tree supervision as CasT². We first **isolate the probability path**: w/o Depth Path replaces the depth-aware schedule with a uniform κ(s,d)=s, unlike the DDPM variant:
 
 Variant/MMD↓|Cite|Comm|Repo
 -|-|-|-
