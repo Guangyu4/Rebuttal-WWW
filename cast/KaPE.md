@@ -2,7 +2,7 @@ We appreciate your detailed feedback and constructive questions. Below we addres
 
 > W1 & Q2: Per-root control and direct text conditioning
 
-Thank you for this in-depth analysis of our conditioning. Indeed, Table 2 compares cascades only at the distribution level, so its metrics stay unchanged when conditions are shuffled across roots. However, Appendices A and B are designed precisely to test per-root alignment. The CTTP retrieval in Appendix A checks whether each root text identifies its own generated cascade among distractors, and **CasT$^2$ comes closest to the real-cascade bound on all three datasets**. In Appendix B, every correlation drops to near zero once shuffled conditions break this pairing. The modest absolute values on Repost come from shallow broadcasts within a narrow depth range and a single noisy realization per root [1].
+Indeed, Table 2 compares cascades only at the distribution level, so its metrics stay unchanged when conditions are shuffled across roots. However, Appendices A and B are designed precisely to test per-root alignment. The CTTP retrieval in Appendix A checks whether each root text identifies its own generated cascade among distractors, and **CasT$^2$ comes closest to the real-cascade bound on all three datasets**. In Appendix B, every correlation drops to near zero once shuffled conditions break this pairing. The modest absolute values on Repost come from shallow broadcasts within a narrow depth range and a single noisy realization per root [1].
 
 Following your suggestion, we condition the same tree generator directly on BERT embeddings of the root text (w/ Text Emb.) or on $\mathrm{SV}_G$ and $\mathrm{SV}_L$ regressed from it (w/ Predicted SV):
 
@@ -13,30 +13,35 @@ w/ Text Emb.|0.0226|0.2267|0.0014|0.0559|0.1562|0.0120|0.0873|0.5631|0.0275
 w/ Predicted SV|0.0228|0.2399|0.0015|0.0581|0.1102|0.0119|0.0862|0.5588|0.0268
 CasT$^2$|0.0089|0.0720|0.0002|0.0232|0.0488|0.0011|0.0304|0.1934|0.0043
 
-Both variants fall far behind CasT$^2$, and even trail w/o Condition on Citation and Repost. Compressing the root text into $\mathrm{SV}_G$ and $\mathrm{SV}_L$ through simulation is thus **a deliberate choice that filters out wording noise**:
+Both variants fall far behind CasT$^2$, and even trail w/o Condition on Citation and Repost. This gap reflects what root content offers and how it has to be encoded:
 
+- **(Role of root content) Our conditioning is the first to make root content an effective driver of tree structure.** How far content governs propagation has long been debated, as studies at scale report that content features add little beside structural and temporal ones [2], while others attribute virality to the content itself [3]. CasT$^2$ stands with the second line and generates whole propagation trees from the root text alone.
 - **(Compact condition) Dense text embeddings mix in surface phrasing unrelated to propagation shape.** $\mathrm{SV}_G$ and $\mathrm{SV}_L$ instead distill the root text into a structural signal aligned with tree topology.
 - **(Multi-round dynamics) Both indicators emerge from intermediate replies across rounds.** A brief open question carries few structural cues in its wording alone, and deep branches form only after early replies take stances that draw follow-ups. A text model cannot foresee these replies, while our simulation generates them explicitly.
 
 [1] Experimental Study of Inequality and Unpredictability in an Artificial Cultural Market Science'06
 
+[2] Can Cascades Be Predicted? WWW'14
+
+[3] What Makes Online Content Viral? JMR'12
+
 > W2 & Q3: Agent pool scaling and Figure 4
 
-Thank you for the careful check of Figure 4. Indeed, the wording in Section 4.5 and the Conclusion should be more precise, and we will revise it to match Figure 4. Nevertheless, Figure 4 is designed to test whether enlarging the agent society keeps improving generation, not to tune the pool size, and its trend still supports **keeping the simulation small**:
+Indeed, the wording in Section 4.5 and the Conclusion should be more precise, and we will revise it to match Figure 4. Nevertheless, Figure 4 is designed to test whether enlarging the agent society keeps improving generation, not to tune the pool size, and its trend still supports **keeping the simulation small**:
 
 - **Enlarging the pool yields diminishing returns and eventually degrades quality.** MMD improves up to 200 to 300 agents on Citation and Repost and then reverses, as oversized pools converge onto homogeneous responses, while Comment improves only marginally throughout. Meanwhile, token consumption grows sharply with every increase.
 - **With 50 agents, CasT$^2$ already surpasses every baseline on all datasets and metrics in Table 2.** Figure 4 also reports the MMD of Table 2 with 200 and 300 agents, which drops further and widens this lead, yet at several times the token cost per root. We therefore choose 50 agents as the most economical setting and leave full-size cascades to the generator.
 
 > W3 & Q1: Training conditions and simulation cost
 
-Thank you for pointing out these missing details. Training conditions are **computed directly from observed training trees**, which avoids LLM calls over 1.15M roots whose trees are already known. Indeed, simulated trees are much smaller than real ones. However, **this causes no train/test mismatch**:
+Training conditions are **computed directly from observed training trees**, which avoids LLM calls over 1.15M roots whose trees are already known. Indeed, simulated trees are much smaller than real ones. However, **this causes no train/test mismatch**:
 
-- **SV depends only weakly on tree size.** Real cascades show at most a weak correlation between the two [2], so SV mainly carries branching shape. With a fixed agent pool, simulated SV also differs across roots only in how agents respond.
+- **SV depends only weakly on tree size.** Real cascades show at most a weak correlation between the two [4], so SV mainly carries branching shape. With a fixed agent pool, simulated SV also differs across roots only in how agents respond.
 - **Per-domain standardization aligns simulated conditions with the training scale.** The generator thus reads where each root ranks among others in its domain.
 
 As for the overall cost, the simulation runs only once per test root with 50 agents on a local Qwen3-8B, taking roughly 0.06M tokens per root on Comment, 0.15M on Repost, and 0.7M on Citation in Figure 4.
 
-[2] The Structural Virality of Online Diffusion Management Science'16
+[4] The Structural Virality of Online Diffusion Management Science'16
 
 > W3: Explicit loss and baseline adaptation
 

@@ -2,7 +2,7 @@ Thank you for your positive assessment and for recognizing both our framework an
 
 > W1: Analysis of the collected cascades
 
-Thank you for recognizing CasT$^2$-1.4M as a major contribution. Our main text mainly compares it with existing datasets in Table 1. However, its three domains also differ markedly from one another, since each follows its own propagation mechanism:
+Our main text mainly compares CasT$^2$-1.4M with existing datasets in Table 1. However, its three domains also differ markedly from one another, since each follows its own propagation mechanism:
 
 Domain|Corpus|Cascades|Mean size|Mean max depth|Mean SV|Median window|Mean root length
 -|-|-|-|-|-|-|-
@@ -29,7 +29,7 @@ We'll add these statistics and examples to the appendix.
 
 > W2 & Q1: More capable LLMs for simulation
 
-Thank you for this question on the agent backbone. Figure 4 in our main text already examines how the simulation scales with Qwen3-8B. Following your suggestion, we further replace Qwen3-8B with the frontier GPT-6.3-Astra through its API on Comment, and keep the generator and all other settings unchanged:
+Figure 4 in our main text already examines how the simulation scales with Qwen3-8B. Following your suggestion, we further replace Qwen3-8B with the frontier GPT-6.3-Astra through its API on Comment, and keep the generator and all other settings unchanged:
 
 Comment|MMD↓|$W_1(\ell)$↓|$W_1(\Delta)$↓
 -|-|-|-

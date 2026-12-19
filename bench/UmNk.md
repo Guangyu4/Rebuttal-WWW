@@ -2,7 +2,7 @@ Thank you for recognizing the contribution of a new benchmark and for the constr
 
 > W1: Reliability of the back-translation check
 
-Thank you for raising this question. Indeed, cosine similarity alone cannot prove that a query computes what the question asks. However, **similarity only filters the queries, while the answer itself always comes from executing SQL**. Back-translation exposes a query that asks something else, since the translation LLM sees only the SQL and explains it in natural language [1], and Figure 3 in our main text already shows such a case. To measure how reliable this filter is, we randomly sample 100 retained questions, and two annotators verify each answer key against a reference query written by hand:
+Indeed, cosine similarity alone cannot prove that a query computes what the question asks. However, **similarity only filters the queries, while the answer itself always comes from executing SQL**. Back-translation exposes a query that asks something else, since the translation LLM sees only the SQL and explains it in natural language [1], and Figure 3 in our main text already shows such a case. To measure how reliable this filter is, we randomly sample 100 retained questions, and two annotators verify each answer key against a reference query written by hand:
 
 100 random questions|Answer key correct|Transcription correct
 -|-|-
@@ -14,7 +14,7 @@ Nearly all answer keys agree with the reference queries, and every transcription
 
 > W2: In-context reasoning and agent-based exploration
 
-We appreciate this forward-looking suggestion. Indeed, real social graphs can exceed the context window, and agents with SQL or graph tools would read them more precisely. However, **WhoAct evaluates what tools cannot replace**:
+Indeed, real social graphs can exceed the context window, and agents with SQL or graph tools would read them more precisely. However, **WhoAct evaluates what tools cannot replace**:
 
 - **(Future outcomes) No tool returns what has not happened yet.** Over half of the tasks in Table 2 ask about interactions after the cutoff. Tools can retrieve the past, yet forecasting how users will act still requires reasoning over their identities and behavior.
 - **(Reasoning about users) LLM-based social simulation and diffusion prediction rely on exactly this ability.** Agents read other users and their posts in context before deciding how to act [2], and diffusion models built on LLMs reason over user semantics directly [3]. Our related work already covers such tool-based benchmarks, and even with tools, graph agents remain weakest on open-ended questions [4].
@@ -29,7 +29,7 @@ Our cascades are also far smaller than whole platforms, and the largest instance
 
 > W3: Usefulness of the benchmark
 
-Thank you for this candid question. Indeed, WhoAct does not aim to measure general reasoning. However, its focus reflects **a central question of Web research**, namely who users identify with and how they act. As Table 1 summarizes, research on group identity and on information cascades increasingly draws on each other, and LLMs now drive both lines:
+Indeed, WhoAct does not aim to measure general reasoning. However, its focus reflects **a central question of Web research**, namely who users identify with and how they act. As Table 1 summarizes, research on group identity and on information cascades increasingly draws on each other, and LLMs now drive both lines:
 
 - **(Real applications) Many Web applications depend on reasoning about users in cascades.** LLM-based diffusion prediction [3] and social simulation [5] require exactly this ability, and WhoAct is the first benchmark to evaluate it on real cascades.
 - **(Unique insight) WhoAct reveals what general benchmarks cannot.** Newer or larger models do not consistently perform better in Section 4.2, and more reasoning effort does not reduce errors on social graphs in Section 4.7. The identity test in Section 4.3 further shows how much LLMs draw on group identity.
@@ -38,7 +38,7 @@ Thank you for this candid question. Indeed, WhoAct does not aim to measure gener
 
 > W4: Details of the perturbations
 
-We apologize for omitting these details. As described in Section 4.4, we perturb the answers of GPT-6.1 Sol on randomly sampled questions in the four ways of Table 5, each at strengths of 5%, 10%, 15%, 25% and 50%:
+As described in Section 4.4, we perturb the answers of GPT-6.1 Sol on randomly sampled questions in the four ways of Table 5, each at strengths of 5%, 10%, 15%, 25% and 50%:
 
 - **Drop entities** removes the given share of entities from the answer.
 - **Shuffle order** randomly swaps the given share of positions in a ranking.
@@ -49,7 +49,7 @@ Only the answer fields change, while the explanation stays the same. We'll add t
 
 > W5: Clarity of LLM roles
 
-Thank you for this helpful suggestion. Indeed, WhoAct is not a text-to-SQL benchmark, since the evaluated LLMs answer in free text, and SQL is used only to compute the ground truth. The five roles fall into two stages:
+Indeed, WhoAct is not a text-to-SQL benchmark, since the evaluated LLMs answer in free text, and SQL is used only to compute the ground truth. The five roles fall into two stages:
 
 - **(Construction) Three LLMs build the benchmark offline.** The question LLM writes each question, the SQL LLM computes its answer, and the translation LLM checks the query.
 - **(Evaluation) Two LLMs take part in testing.** The evaluated LLM answers each question in free text, and the reader LLM transcribes the answer into fields for exact scoring.
