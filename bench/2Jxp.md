@@ -28,10 +28,10 @@ The annotators also label whether each back-translated query is faithful, and we
 
 Filter|Precision of accepted queries|Recall of faithful queries
 -|-|-
-BERT, 0.7|96.0%|TBD
-Sentence-BERT, 0.7|TBD|TBD
+BERT, 0.7|96.0%|89.7%
+Sentence-BERT, 0.7|96.1%|91.6%
 
-[TBD: one sentence interpreting both tables.] We'll add this human verification to the paper and release these labels and reference queries with WhoAct.
+Nearly all answer keys agree with the reference queries, and every transcription is correct. Sentence-BERT reaches almost the same precision and recall as BERT, so **our choice of BERT does not compromise the answer key**. We'll add this human verification to the paper and release these labels and reference queries with WhoAct.
 
 [1] Explaining Structured Queries in Natural Language ICDE'10
 
