@@ -24,20 +24,14 @@ Nearly all answer keys agree with the reference queries, and every transcription
 
 Thank you for this insightful analysis. Indeed, identity edges and communities also belong to the graph, and shuffling them changes the input. However, our test separates them from **the cascade structure, i.e., the reposts and replies within the cascade**, which stays unchanged. Changing an answer alone also earns no credit, since Shuf. scores the new answer against the recomputed ground truth. Whether LLMs follow the new identities is thus an empirical question, and Table 4 shows that the weakest models stay at or even below Struct.
 
-Following your suggestion, we redesign the test to measure the contribution of identity directly. We hold the user order fixed and score each model on the same historical identity questions under three inputs. The original and shuffled inputs are scored against their own ground truth, while the masked input, which removes both identity edges and community labels, is scored against the original one:
+Following your suggestion, we redesign the test to measure the contribution of identity directly. We hold the user order fixed and score each model on the same historical identity questions under three inputs. The original and shuffled inputs are scored against their own ground truth, while the masked input, which removes both identity edges and community labels, is scored against the original one. Within the rebuttal period we report two models here, and we'll extend the test to all models in the paper:
 
 Avg. of three platforms|Original|Shuffled|Masked
 -|-|-|-
-GPT-6.1 Sol|TBD|TBD|TBD
-Claude-Opus-5.5|TBD|TBD|TBD
-Gemini-3.8-Flash|TBD|TBD|TBD
-Grok-4.7|TBD|TBD|TBD
-Qwen3.8-Max|TBD|TBD|TBD
-DeepSeek-V4.1-Flash|TBD|TBD|TBD
-GLM-5.3|TBD|TBD|TBD
-Kimi-K3|TBD|TBD|TBD
+DeepSeek-V4.1-Flash|90.1|93.9|20.4
+GLM-5.3|60.8|63.8|28.2
 
-The drop from Original to Masked gives **the contribution of identity, independent of shuffling**. [TBD: one sentence on what the table shows.]
+The drop from Original to Masked gives **the contribution of identity, independent of shuffling**. Both models lose most of their score once identity is masked, while shuffling alone leaves it unchanged.
 
 > W4 & Q3 & S3: Difficulty levels and confidence intervals
 

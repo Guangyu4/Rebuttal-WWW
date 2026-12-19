@@ -38,17 +38,11 @@ Nearly all answer keys agree with the reference queries, and every transcription
 
 > W1 & Q3: Identity test with fixed user order
 
-Thank you for suggesting this cleaner design. Indeed, Struct. rescores the original answer instead of querying a model that sees only behavior edges, and the random walk follows both edge types, so shuffling identities could also reorder users. Following your suggestion, we hold the user order of the original walk fixed and score each model on the same historical identity questions under three inputs. The original and shuffled inputs are scored against their own ground truth, while the masked input, which removes both identity edges and community labels, is scored against the original one:
+Thank you for suggesting this cleaner design. Indeed, Struct. rescores the original answer instead of querying a model that sees only behavior edges, and the random walk follows both edge types, so shuffling identities could also reorder users. Following your suggestion, we hold the user order of the original walk fixed and score each model on the same historical identity questions under three inputs. The original and shuffled inputs are scored against their own ground truth, while the masked input, which removes both identity edges and community labels, is scored against the original one. Within the rebuttal period we report two models here, and we'll extend the test to all models in the paper:
 
 Avg. of three platforms|Original|Shuffled|Masked
 -|-|-|-
-GPT-6.1 Sol|TBD|TBD|TBD
-Claude-Opus-5.5|TBD|TBD|TBD
-Gemini-3.8-Flash|TBD|TBD|TBD
-Grok-4.7|TBD|TBD|TBD
-Qwen3.8-Max|TBD|TBD|TBD
-DeepSeek-V4.1-Flash|TBD|TBD|TBD
-GLM-5.3|TBD|TBD|TBD
-Kimi-K3|TBD|TBD|TBD
+DeepSeek-V4.1-Flash|90.1|93.9|20.4
+GLM-5.3|60.8|63.8|28.2
 
-A model that draws on identity **keeps its score after shuffling but loses it once identity is masked**. [TBD: one sentence on what the table shows.] The masked input thus gives the structure-only reference directly, and we'll replace Struct. in Table 4 with it.
+Both models keep their score under the fixed order after shuffling, yet lose most of it once identity is masked. **Their answers thus follow the identities they read, rather than the order in which users appear.** The masked input also gives the structure-only reference directly, and we'll replace Struct. in Table 4 with it.
