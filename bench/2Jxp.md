@@ -12,7 +12,7 @@ Hatched users in Figure 1 join after the observation cutoff, so they appear only
 
 > Q1: Time range of identity edges
 
-Thank you for this question. An identity edge in $E_i$ links two participants who interacted with each other within TBD before the root post of the cascade. Since this window closes when the cascade begins, **identity edges never overlap with the reposts and replies in the cascade**. We'll state this window in Section 2.1.
+Thank you for this question. An identity edge in $E_i$ links two participants who interacted with each other at any time recorded in our source data before the day of the cascade, i.e., up to 00:00 of the day its root post appears. Since this snapshot always precedes the first event of the cascade, **identity edges never overlap with the reposts and replies in the cascade**. We'll state this in Section 2.1.
 
 > W2 & W3: Validity of the answer key
 
