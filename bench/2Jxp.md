@@ -24,12 +24,12 @@ Following your suggestion, we now validate the answer key against **reference qu
 -|-|-
 Share|96%|100%
 
-The annotators also label whether each back-translated query is faithful. Since BERT is not trained for sentence similarity, we compare it with Sentence-BERT [3] on these labels:
+The annotators also label whether each back-translated query is faithful, and we add 50 queries randomly sampled from those rejected by BERT. Since BERT is not trained for sentence similarity, we compare it with Sentence-BERT [3] at the same threshold on these 150 labeled queries:
 
 Filter|Precision of accepted queries|Recall of faithful queries
 -|-|-
-BERT, 0.7|TBD|TBD
-Sentence-BERT, TBD|TBD|TBD
+BERT, 0.7|96.0%|TBD
+Sentence-BERT, 0.7|TBD|TBD
 
 [TBD: one sentence interpreting both tables.] We'll add this human verification to the paper and release these labels and reference queries with WhoAct.
 

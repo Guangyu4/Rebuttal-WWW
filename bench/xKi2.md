@@ -56,8 +56,10 @@ Thank you for this valuable suggestion. The cascade models in Table 1 each targe
 
 Future|Weibo|Twitter|Reddit
 -|-|-|-
-Heuristic|TBD|TBD|TBD
-Avg. of 17 LLMs|59.7|59.9|55.1
+Heuristic|65.1|64.5|58.0
 Best LLM|79.0|73.8|78.0
+LLMs above heuristic|8 / 17|10 / 17|8 / 17
 
-[TBD: one sentence interpreting the table.] We'll add this baseline to Table 3.
+The heuristic is strong, since it computes the observed cascade exactly with our verified queries, and early growth is known to predict later growth [1]. It thus marks what a model would score by reading the past perfectly and assuming it continues. The best LLMs exceed it on every platform, while persistence itself fails on counts and time windows as the cascade decays. **LLMs below the heuristic are mainly those that struggle with history questions**, which shows that reading the observed cascade correctly is a prerequisite for forecasting it. We'll add this baseline to Table 3.
+
+[1] Predicting the Popularity of Online Content CACM'10
