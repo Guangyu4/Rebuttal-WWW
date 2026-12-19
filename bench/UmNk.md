@@ -38,7 +38,7 @@ Thank you for this candid question. Indeed, WhoAct does not aim to measure gener
 
 > W4: Details of the perturbations
 
-We apologize for omitting these details. As described in Section 4.4, we randomly sample 300 questions and perturb the answers of GPT-6.1 Sol in the four ways of Table 5, each at strengths of 5%, 10%, 15%, 25% and 50%:
+We apologize for omitting these details. As described in Section 4.4, we perturb the answers of GPT-6.1 Sol on randomly sampled questions in the four ways of Table 5, each at strengths of 5%, 10%, 15%, 25% and 50%:
 
 - **Drop entities** removes the given share of entities from the answer.
 - **Shuffle order** randomly swaps the given share of positions in a ranking.

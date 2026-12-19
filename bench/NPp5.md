@@ -28,7 +28,7 @@ The two Qwen models are thus **statistically tied**, and we'll report such inter
 
 We appreciate this close check of our pipeline. Indeed, one LLM builds WhoAct and transcribes the answers, and a similarity threshold alone leaves the error rate among retained questions unknown. However, **every ground truth is computed by executing SQL**, so the LLM never judges an answer itself. GPT-6.1 Sol also ranks only ninth among the 17 LLMs in Table 3, with no sign of favoring its own questions. Following your suggestion, we further examine the retained questions:
 
-- **(Corner cases) Ties and repeated posters are handled by the scoring rules.** Indeed, the query in Figure 3 returns nobody when every non-root user is a leaf. [TBD: We scanned all retained questions of this task, and this case arises in none of them.] A user posting repeatedly remains one node holding all its posts, so descendants are counted over users, and NDCG in Section 3.4 already gives tied users the same gain.
+- **(Corner cases) Ties and repeated posters are handled by the scoring rules.** Indeed, the query in Figure 3 returns nobody when every non-root user is a leaf. We scanned all retained questions of this task, and this case arises in none of them. A user posting repeatedly remains one node holding all its posts, so descendants are counted over users, and NDCG in Section 3.4 already gives tied users the same gain.
 - **(Error rate) Human verification confirms the answer key and the transcription.** Since checking every question by hand is costly, we randomly sample 100 retained questions. Two annotators verify each answer key against a reference query written by hand, together with the reader's transcription:
 
 100 random questions|Answer key correct|Transcription correct
